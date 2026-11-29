@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
 
 /**
  * Workspace & nama counter di CounterAPI v2 (https://counterapi.dev).
@@ -24,6 +25,7 @@ const COUNTER_NAME = "first-counter-5283";
  * (`data.data.up_count`, bukan `data.count` seperti v1).
  */
 export function VisitorCounter() {
+  const { lang, t } = useLanguage();
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
@@ -55,11 +57,11 @@ export function VisitorCounter() {
       });
   }, []);
 
-  const formattedCount = count !== null ? count.toLocaleString("id-ID") : "...";
+  const formattedCount = count !== null ? count.toLocaleString(lang === "id" ? "id-ID" : "en-US") : "...";
 
   return (
     <div className="inline-flex items-center rounded-full border border-dashed border-rule-strong/60 bg-surface/60 px-4 py-2 font-mono text-xs text-ink-soft shadow-xs transition-colors hover:border-ink hover:text-ink">
-      <span>Visited by {formattedCount} people</span>
+      <span>{t.footer.visits(formattedCount)}</span>
     </div>
   );
 }

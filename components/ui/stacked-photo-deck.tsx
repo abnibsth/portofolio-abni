@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 
 interface StackedPhotoDeckProps {
@@ -12,9 +13,10 @@ interface StackedPhotoDeckProps {
 
 export function StackedPhotoDeck({
   images,
-  alt = "Event Photo",
+  alt,
   className,
 }: StackedPhotoDeckProps) {
+  const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -39,7 +41,7 @@ export function StackedPhotoDeck({
       onClick={handleNext}
       role="button"
       tabIndex={0}
-      aria-label="Klik untuk ganti foto"
+      aria-label={t.ui.showNextPhoto}
     >
       {/* Cards stack */}
       <div className="relative h-full w-full">
@@ -67,7 +69,7 @@ export function StackedPhotoDeck({
             >
               <Image
                 src={src}
-                alt={`${alt} ${i + 1}`}
+                alt={`${alt ?? t.ui.eventPhoto} ${i + 1}`}
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover object-center"

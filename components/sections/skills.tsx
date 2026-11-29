@@ -46,7 +46,7 @@ export function Skills() {
       <div className="grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2">
         {skillGroups.map((group) => (
           <div key={group.title} className="reveal border-rule border-t pt-6">
-            <h3 className="font-display text-2xl">{group.title}</h3>
+            <h3 className="font-display text-2xl">{t.skills.groupTitles[group.title] ?? group.title}</h3>
             <p className="text-ink-soft mt-2 text-sm">
               {getGroupNote(group.title, group.note)}
             </p>
@@ -57,7 +57,7 @@ export function Skills() {
                   <Tag emphasis={skill.core}>
                     {skill.name}
                     {skill.core ? (
-                      <span className="sr-only"> (core skill)</span>
+                      <span className="sr-only"> ({t.ui.coreSkill})</span>
                     ) : null}
                   </Tag>
                 </li>

@@ -1,10 +1,11 @@
-import { GitHubSection } from "@/components/github/github-section";
+import { GitHubActivity } from "@/components/github/github-activity";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { ExperienceSection } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
 import { SelectedWork } from "@/components/sections/selected-work";
 import { Skills } from "@/components/sections/skills";
+import { featuredProjects, projects, toProjectCardData } from "@/data/projects";
 import { personJsonLd } from "@/lib/metadata";
 
 /**
@@ -29,22 +30,12 @@ export default function HomePage() {
       />
 
       <Hero />
-      <SelectedWork />
+      <SelectedWork featuredProjects={featuredProjects.map(toProjectCardData)} projectCount={projects.length} />
       <About />
       <Skills />
       <ExperienceSection />
 
-      {/* GitHubSection memanggil data eksternal, tapi TIDAK dibungkus <Suspense>.
-          Itu keputusan sadar: `getGitHubData()` memakai `use cache`, jadi hasilnya
-          sudah ikut ter-render ke dalam HTML statis saat build — tidak ada
-          penantian yang perlu ditutupi.
-
-          Sempat dibungkus Suspense, dan hasilnya justru merugikan: HTML statis
-          berisi skeleton DAN konten sekaligus, sehingga `id="github"` muncul dua
-          kali (anchor #github mendarat di skeleton) dan pengunjung tanpa
-          JavaScript terjebak melihat skeleton. Lihat DOCS.md bagian
-          "Loading state" kalau kamu mengubah strategi caching-nya. */}
-      <GitHubSection />
+      <GitHubActivity />
 
       <Contact />
     </>

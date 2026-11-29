@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SkipLink } from "@/components/layout/skip-link";
 import { site } from "@/data/site";
 
 import "./globals.css";
@@ -105,13 +106,7 @@ export default function RootLayout({
           <LanguageProvider>
             <AnimatedCursor />
             <ScrollRevealProvider>
-              {/* Skip link */}
-              <a
-                href="#main"
-                className="focus:bg-ink focus:text-paper sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:px-5 focus:py-3 focus:text-sm"
-              >
-                Lompat ke konten utama
-              </a>
+              <SkipLink />
 
               <SiteHeader />
 

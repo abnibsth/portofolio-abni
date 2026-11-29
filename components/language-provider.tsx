@@ -16,19 +16,24 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>("en");
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("portfolio_lang") as Language;
+    try {
+      const savedLang = localStorage.getItem("portfolio_lang");
       if (savedLang === "en" || savedLang === "id") {
+        document.documentElement.lang = savedLang;
         setLangState(savedLang);
       }
+    } catch {
+      // The default still works when browser storage is unavailable.
     }
   }, []);
 
   const setLang = (newLang: Language) => {
     setLangState(newLang);
-    if (typeof window !== "undefined") {
+    document.documentElement.lang = newLang;
+    try {
       localStorage.setItem("portfolio_lang", newLang);
-      document.documentElement.lang = newLang;
+    } catch {
+      // The selection still applies for this session.
     }
   };
 

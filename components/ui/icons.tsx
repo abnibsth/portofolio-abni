@@ -94,11 +94,12 @@ export function MailIcon({ className }: IconProps) {
 }
 
 /** Official Blue Verified Checkmark Badge Icon */
-export function VerifiedBadge({ className }: IconProps) {
+export function VerifiedBadge({ className, label }: IconProps & { label: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      aria-label="Verified Profile"
+      role="img"
+      aria-label={label}
       className={cn("h-7 w-7 text-[#1D9BF0] shrink-0 inline-block align-middle", className)}
     >
       <path

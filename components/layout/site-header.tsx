@@ -42,14 +42,14 @@ export function SiteHeader() {
             />
             <span className="flex items-center gap-1.5">
               <span>{site.name}</span>
-              <VerifiedBadge className="h-4 w-4 shrink-0" />
+              <VerifiedBadge label={t.ui.verifiedProfile} className="h-4 w-4 shrink-0" />
               <span aria-hidden="true" className="text-ink-faint font-normal">
                 .
               </span>
             </span>
           </Link>
 
-          <nav aria-label="Main Navigation" className="hidden lg:block">
+          <nav aria-label={t.ui.mainNav} className="hidden lg:block">
             <ul className="flex items-center gap-7">
               {navItems.map((item) => (
                 <li key={item.href}>

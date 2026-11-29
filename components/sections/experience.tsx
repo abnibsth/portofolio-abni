@@ -62,7 +62,7 @@ export function ExperienceSection() {
                 <TagList
                   items={item.stack}
                   className="mt-5"
-                  label={`Technologies at ${item.organization}`}
+                  label={t.ui.technologiesAt(item.organization)}
                 />
               </div>
             </li>

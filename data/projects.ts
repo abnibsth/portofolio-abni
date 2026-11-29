@@ -1,13 +1,11 @@
-import type { Project } from "@/types";
+import { projectCopyId } from "@/data/project-copy-id";
+import type { Project, ProjectCardData } from "@/types";
 
-/**
- * ============================================================================
- * PROJECTS (100% Full English Content)
- * ============================================================================
- */
+/** English project copy and shared assets. Each entry links its Indonesian copy. */
 export const projects: Project[] = [
   {
     slug: "kulkas-berisi",
+    id: projectCopyId.kulkasBerisi,
     title: "Kulkas Berisi",
     summary:
       "Zero-Waste AI web application that transforms leftover fridge ingredients into delicious recipes before expiry.",
@@ -15,13 +13,18 @@ export const projects: Project[] = [
     type: "AI Web Application",
     role: "Full-Stack Developer · Solo",
     timeline: "Jan – Feb 2025",
-    status: "Live",
+    status: "Not Deployed",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI API", "Vercel"],
+    preview: {
+      type: "figma",
+      url: "https://www.figma.com/proto/HoFAXlniuvF5wmyuoXhG3c/kulkas-berisi?scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&node-id=14-259",
+    },
     repoUrl: "https://github.com/abnibsth/kulkasberisi",
     featured: true,
     cover: {
       src: "/images/kulkasberisi.png",
       alt: "Kulkas Berisi landing page featuring AI Recipe Generator",
+      altId: "Halaman utama Kulkas Berisi dengan generator resep berbasis AI",
       width: 1600,
       height: 900,
     },
@@ -38,7 +41,7 @@ export const projects: Project[] = [
       "Designed a modern, intuitive, and fully responsive landing page & app interface with zero-waste impact metrics.",
     ],
     contribution: [
-      "Built the full application architecture from UI/UX design, AI prompt engineering, to cloud edge deployment.",
+      "Built the application architecture and designed the UI and AI recipe-generation workflow.",
       "Implemented real-time API integrations for recipe generation and usage statistics.",
     ],
     technicalDecisions: [
@@ -73,14 +76,17 @@ export const projects: Project[] = [
       {
         src: "/images/kulkasberisi.png",
         alt: "Kulkas Berisi Landing Page & AI Recipe Generator",
+        altId: "Halaman utama dan generator resep AI Kulkas Berisi",
         width: 1600,
         height: 900,
         caption: "Main interface of Kulkas Berisi — Zero-Waste AI application for leftover ingredients.",
+        captionId: "Antarmuka utama Kulkas Berisi, aplikasi AI untuk memanfaatkan bahan makanan sisa.",
       },
     ],
   },
   {
     slug: "ngopi-go",
+    id: projectCopyId.ngopiGo,
     title: "NgopiGo",
     summary:
       "Intuitive online coffee ordering platform eliminating long queues during peak coffee shop hours.",
@@ -95,6 +101,7 @@ export const projects: Project[] = [
     cover: {
       src: "/images/ngopigo.png",
       alt: "NgopiGo web ordering interface preview",
+      altId: "Pratinjau antarmuka pemesanan kopi di NgopiGo",
       width: 1600,
       height: 900,
     },
@@ -145,14 +152,17 @@ export const projects: Project[] = [
       {
         src: "/images/ngopigo.png",
         alt: "NgopiGo web application interface",
+        altId: "Antarmuka aplikasi web NgopiGo",
         width: 1600,
         height: 900,
         caption: "Product menu ordering interface on the NgopiGo web application.",
+        captionId: "Tampilan menu dan pemesanan produk di aplikasi web NgopiGo.",
       },
     ],
   },
   {
     slug: "cek-api",
+    id: projectCopyId.cekApi,
     title: "Cek API — API Key Monitor",
     summary:
       "Utility web application for validating status, quota usage, rate limits, and latency of API keys instantly.",
@@ -168,6 +178,7 @@ export const projects: Project[] = [
     cover: {
       src: "/images/cekapi.png",
       alt: "Cek API dashboard interface — API Key Monitor",
+      altId: "Dasbor Cek API untuk memantau kunci API",
       width: 1600,
       height: 900,
     },
@@ -218,14 +229,17 @@ export const projects: Project[] = [
       {
         src: "/images/cekapi.png",
         alt: "Cek API main interface",
+        altId: "Antarmuka utama Cek API",
         width: 1600,
         height: 900,
         caption: "Status monitoring and API key validation interface on Cek API.",
+        captionId: "Tampilan pemantauan status dan validasi kunci API di Cek API.",
       },
     ],
   },
   {
     slug: "pelita-hati",
+    id: projectCopyId.pelitaHati,
     title: "Pelita Hati — Digital Posyandu",
     summary:
       "Integrated healthcare platform and digitized healthcare data management system for child growth monitoring & stunting prevention.",
@@ -240,6 +254,7 @@ export const projects: Project[] = [
     cover: {
       src: "/images/pelita-hati.png",
       alt: "Pelita Hati landing page — Digital Posyandu Infrastructure",
+      altId: "Halaman utama Pelita Hati, platform Posyandu digital",
       width: 1600,
       height: 900,
     },
@@ -291,15 +306,25 @@ export const projects: Project[] = [
       {
         src: "/images/pelita-hati.png",
         alt: "Pelita Hati main interface — Digital Posyandu System",
+        altId: "Antarmuka utama sistem Posyandu digital Pelita Hati",
         width: 1600,
         height: 900,
         caption: "Landing page and digital Posyandu infrastructure portal on Pelita Hati.",
+        captionId: "Halaman utama dan portal Posyandu digital Pelita Hati.",
       },
     ],
   },
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);
+
+export function toProjectCardData(project: Project): ProjectCardData {
+  const { slug, title, summary, role, status, demoUrl, repoUrl, cover, stack, id } = project;
+  return {
+    slug, title, summary, role, status, demoUrl, repoUrl, cover, stack,
+    id: { title: id.title, summary: id.summary, role: id.role },
+  };
+}
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

@@ -1,6 +1,28 @@
 export type Language = "en" | "id";
 
 export interface TranslationSchema {
+  ui: {
+    skipLink: string;
+    mainNav: string;
+    navigation: string;
+    menu: string;
+    close: string;
+    opensNewTab: string;
+    switchLanguage: string;
+    lightTheme: string;
+    darkTheme: string;
+    showNextPhoto: string;
+    eventPhoto: string;
+    coreSkill: string;
+    verifiedProfile: string;
+    profilePhoto: string;
+    knightAvatar: string;
+    toggleProfile: string;
+    technologiesAt: (organization: string) => string;
+    page: (number: number) => string;
+    notFound: string;
+    notFoundDescription: string;
+  };
   site: {
     role: string;
     tagline: string;
@@ -58,6 +80,7 @@ export interface TranslationSchema {
     intro: string;
     example: string;
     legend: string;
+    groupTitles: Record<string, string>;
     groups: {
       frontend: string;
       backend: string;
@@ -90,6 +113,15 @@ export interface TranslationSchema {
     featured: string;
     recent: string;
     notice: string;
+    avatarAlt: (name: string) => string;
+    chartAlt: (name: string) => string;
+    contributionCount: (count: number) => string;
+    contributionSummary: (name: string) => string;
+    primaryLanguage: string;
+    stars: string;
+    forks: string;
+    updated: string;
+    liveDemo: string;
   };
   contact: {
     label: string;
@@ -102,11 +134,34 @@ export interface TranslationSchema {
   footer: {
     quote: string;
     copyright: string;
+    visits: (count: string) => string;
   };
 }
 
 export const translations: Record<Language, TranslationSchema> = {
   en: {
+    ui: {
+      skipLink: "Skip to main content",
+      mainNav: "Main Navigation",
+      navigation: "Navigation",
+      menu: "Menu",
+      close: "Close",
+      opensNewTab: "(opens in new tab)",
+      switchLanguage: "Switch to Bahasa Indonesia",
+      lightTheme: "Switch to light theme",
+      darkTheme: "Switch to dark theme",
+      showNextPhoto: "Show next photo",
+      eventPhoto: "Event photo",
+      coreSkill: "core skill",
+      verifiedProfile: "Verified profile",
+      profilePhoto: "Profile photo",
+      knightAvatar: "Jousting knight avatar",
+      toggleProfile: "Toggle profile view",
+      technologiesAt: (organization) => `Technologies at ${organization}`,
+      page: (number) => `Page ${number}`,
+      notFound: "Page not found",
+      notFoundDescription: "The link may be incorrect, or the page may have moved. You can browse all projects in the archive.",
+    },
     site: {
       role: "Full-Stack Web Developer",
       tagline:
@@ -165,6 +220,7 @@ export const translations: Record<Language, TranslationSchema> = {
       intro: "Technologies used across production systems and real-world applications.",
       example: "Example",
       legend: "= core skills & primary tech stack.",
+      groupTitles: {},
       groups: {
         frontend: "Crafting clean, responsive, and high-performance UI from scratch and modern frameworks.",
         backend: "Production experience across PHP and Node.js ecosystems—building REST APIs and server-side architectures.",
@@ -214,6 +270,15 @@ export const translations: Record<Language, TranslationSchema> = {
       featured: "Featured Repositories",
       recent: "Recently Updated",
       notice: "Private repository contributions are excluded. Showing public activity on ",
+      avatarAlt: (name) => `GitHub profile picture for ${name}`,
+      chartAlt: (name) => `GitHub contribution graph for ${name} over the last 12 months`,
+      contributionCount: (count) => `${count.toLocaleString("en-US")} ${count === 1 ? "contribution" : "contributions"} in the last year`,
+      contributionSummary: (name) => `Contributions in the last year on github.com/${name}`,
+      primaryLanguage: "Primary language",
+      stars: "Stars",
+      forks: "Forks",
+      updated: "Updated",
+      liveDemo: "Live Demo",
     },
     contact: {
       label: "Contact",
@@ -226,9 +291,32 @@ export const translations: Record<Language, TranslationSchema> = {
     footer: {
       quote: "Repetition until it becomes technique.",
       copyright: "Built with Next.js & Tailwind CSS",
+      visits: (count) => `Visits: ${count}`,
     },
   },
   id: {
+    ui: {
+      skipLink: "Lompat ke konten utama",
+      mainNav: "Navigasi Utama",
+      navigation: "Navigasi",
+      menu: "Menu",
+      close: "Tutup",
+      opensNewTab: "(terbuka di tab baru)",
+      switchLanguage: "Ganti ke bahasa Inggris",
+      lightTheme: "Ganti ke tema terang",
+      darkTheme: "Ganti ke tema gelap",
+      showNextPhoto: "Tampilkan foto berikutnya",
+      eventPhoto: "Foto acara",
+      coreSkill: "keahlian inti",
+      verifiedProfile: "Profil terverifikasi",
+      profilePhoto: "Foto profil",
+      knightAvatar: "Avatar ksatria bertombak",
+      toggleProfile: "Ganti tampilan profil",
+      technologiesAt: (organization) => `Teknologi yang digunakan di ${organization}`,
+      page: (number) => `Halaman ${number}`,
+      notFound: "Halaman tidak ditemukan",
+      notFoundDescription: "Tautannya mungkin salah atau halamannya sudah dipindahkan. Kamu bisa melihat semua proyek di arsip.",
+    },
     site: {
       role: "Full-Stack Web Developer",
       tagline:
@@ -286,7 +374,12 @@ export const translations: Record<Language, TranslationSchema> = {
       heading: "Teknologi & Alat Rekayasa",
       intro: "Teknologi yang benar-benar pernah saya pakai di proyek nyata dan sistem produksi.",
       example: "Contoh",
-      legend: "= keahlian inti & stack utama.",
+      legend: "= keahlian inti dan teknologi utama.",
+      groupTitles: {
+        "Database & Cloud": "Basis Data & Cloud",
+        Mobile: "Aplikasi Seluler",
+        "Tools & Ecosystem": "Alat & Ekosistem",
+      },
       groups: {
         frontend: "Nyaman membangun UI yang rapi, responsif, dan performan dari nol maupun dengan framework.",
         backend: "Pengalaman produksi di ekosistem PHP maupun Node.js—membangun REST API dan arsitektur server-side.",
@@ -335,7 +428,16 @@ export const translations: Record<Language, TranslationSchema> = {
       following: "Mengikuti",
       featured: "Repository Unggulan",
       recent: "Baru Diperbarui",
-      notice: "Kontribusi pada repository privat tidak ditampilkan di sini. Yang terlihat hanya aktivitas publik di ",
+      notice: "Kontribusi pada repositori privat tidak ditampilkan. Hanya aktivitas publik di ",
+      avatarAlt: (name) => `Foto profil GitHub ${name}`,
+      chartAlt: (name) => `Grafik kontribusi GitHub ${name} selama 12 bulan terakhir`,
+      contributionCount: (count) => `${count.toLocaleString("id-ID")} kontribusi dalam setahun terakhir`,
+      contributionSummary: (name) => `Kontribusi setahun terakhir di github.com/${name}`,
+      primaryLanguage: "Bahasa utama",
+      stars: "Bintang",
+      forks: "Fork",
+      updated: "Diperbarui",
+      liveDemo: "Demo Langsung",
     },
     contact: {
       label: "Kontak",
@@ -348,6 +450,7 @@ export const translations: Record<Language, TranslationSchema> = {
     footer: {
       quote: "Pengulangan sampai menjadi teknik.",
       copyright: "Dibangun dengan Next.js & Tailwind CSS",
+      visits: (count) => `Kunjungan: ${count}`,
     },
   },
 };

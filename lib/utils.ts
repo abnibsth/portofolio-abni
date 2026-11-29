@@ -36,11 +36,13 @@ export function formatDate(isoDate: string): string {
 /**
  * Format tanggal ISO menjadi "August 2025".
  */
-export function formatMonthYear(isoDate: string): string {
+export function formatMonthYear(isoDate: string, lang: "en" | "id" = "en"): string {
   const date = new Date(isoDate);
   if (Number.isNaN(date.getTime())) return "";
 
-  return `${MONTHS_EN[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  return new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", {
+    month: "long", year: "numeric", timeZone: "UTC",
+  }).format(date);
 }
 
 /** Ubah angka besar menjadi ringkas: 1200 → "1,2k". */

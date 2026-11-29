@@ -27,7 +27,7 @@ export function Hero() {
             >
               <span className="inline-flex items-center gap-2.5 sm:gap-3">
                 <span>{site.name}</span>
-                <VerifiedBadge className="h-[0.65em] w-[0.65em] shrink-0 inline-block align-middle" />
+                <VerifiedBadge label={t.ui.verifiedProfile} className="h-[0.65em] w-[0.65em] shrink-0 inline-block align-middle" />
               </span>
               <span className="text-ink-soft block">
                 <span aria-hidden="true">— </span>
@@ -99,8 +99,8 @@ export function Hero() {
             <PixelAvatar
               srcInitial="/images/abni-jousting1.png"
               srcHover="/images/abni-photo.jpg"
-              altInitial="Jousting Knight Avatar"
-              altHover="Foto Abni Basit"
+              altInitial={t.ui.knightAvatar}
+              altHover={`${t.ui.profilePhoto}: ${site.name}`}
               gridResolution={10}
             />
           </div>

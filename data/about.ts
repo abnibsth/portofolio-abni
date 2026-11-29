@@ -29,6 +29,7 @@ export const about = {
         "/images/events/qwen/qwen4.png",
       ],
       caption: "Exploration & integration workshop on Qwen 2.5 models with the buildclub.ai community.",
+      id: { category: "Lokakarya AI & LLM", caption: "Lokakarya eksplorasi dan integrasi model Qwen 2.5 bersama komunitas buildclub.ai." },
     },
     {
       title: "OpenClaw Meetup JKT #1 🦞",
@@ -42,6 +43,7 @@ export const about = {
         "/images/events/openclaw1/openclaw4.png",
       ],
       caption: "Developer meetup and networking session at OpenClaw Meetup JKT #1 in Jakarta.",
+      id: { category: "Temu Pengembang", caption: "Pertemuan dan sesi jejaring pengembang di OpenClaw Meetup JKT #1, Jakarta." },
     },
     {
       title: "TiDB x Buildclub.ai Meetup : Mastering Best Practices in Data & AI",
@@ -56,6 +58,7 @@ export const about = {
         "/images/events/TIDB/tidb6.png",
       ],
       caption: "Learning best practices in TiDB distributed database architecture & AI integration with Buildclub.ai.",
+      id: { category: "Temu Komunitas Data & AI", caption: "Mempelajari praktik terbaik arsitektur basis data terdistribusi TiDB dan integrasi AI bersama Buildclub.ai." },
     },
     {
       title: "Give Your AI a Forever Memory: mem9 Setup & Build Night",
@@ -68,6 +71,7 @@ export const about = {
         "/images/events/mem9/mem4.png",
       ],
       caption: "Hands-on setup session exploring long-term AI memory architectures during mem9 Build Night.",
+      id: { category: "Sesi Praktik AI", caption: "Sesi praktik mempelajari arsitektur memori jangka panjang untuk AI di mem9 Build Night." },
     },
     {
       title: "Build with TRAE @Jakarta",
@@ -80,6 +84,7 @@ export const about = {
         "/images/events/trae/trae4.png",
       ],
       caption: "Workshop exploring AI-assisted software engineering features at Build with TRAE @Jakarta.",
+      id: { category: "Lokakarya IDE Berbasis AI", caption: "Lokakarya tentang fitur rekayasa perangkat lunak berbantuan AI di Build with TRAE @Jakarta." },
     },
     {
       title: "Indonesia AI Community x Claude Indonesia Community: LAUNCH + AI Workshop",
@@ -95,6 +100,7 @@ export const about = {
         "/images/events/claude/claude7.png",
       ],
       caption: "Official launch & Claude AI integration workshop with Indonesia AI Community and Claude Indonesia Community.",
+      id: { category: "Peluncuran Komunitas Claude AI", caption: "Peluncuran komunitas dan lokakarya integrasi Claude AI bersama Indonesia AI Community dan Claude Indonesia Community." },
     },
   ],
 

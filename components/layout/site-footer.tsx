@@ -10,12 +10,7 @@ import { site } from "@/data/site";
 export function SiteFooter() {
   const { t } = useLanguage();
 
-  const avatars = [
-    { src: "/images/jousting1.png", alt: "Jousting Avatar 1" },
-    { src: "/images/jousting2.png", alt: "Jousting Avatar 2" },
-    { src: "/images/jousting3.png", alt: "Jousting Avatar 3" },
-    { src: "/images/jousting4.png", alt: "Jousting Avatar 4" },
-  ];
+  const avatars = ["/images/jousting1.png", "/images/jousting2.png", "/images/jousting3.png", "/images/jousting4.png"];
 
   return (
     <footer className="mt-16">
@@ -41,14 +36,14 @@ export function SiteFooter() {
             <div className="flex flex-wrap items-center gap-4 shrink-0">
               {/* Stacked overlapping avatars */}
               <div className="flex items-center -space-x-3 overflow-hidden p-1">
-                {avatars.map((avatar, idx) => (
+                {avatars.map((src) => (
                   <div
-                    key={idx}
+                    key={src}
                     className="relative h-10 w-10 rounded-full border-2 border-paper overflow-hidden bg-surface shadow-sm transition-transform hover:z-10 hover:scale-110"
                   >
                     <Image
-                      src={avatar.src}
-                      alt={avatar.alt}
+                      src={src}
+                      alt=""
                       fill
                       sizes="40px"
                       className="object-cover"

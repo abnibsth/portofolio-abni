@@ -11,7 +11,7 @@ import { site } from "@/data/site";
 import { socialLinks } from "@/data/social-links";
 
 export function Contact() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
     <section
@@ -78,7 +78,7 @@ export function Contact() {
                         {link.label}
                       </span>
                       <span className="text-ink-soft mt-0.5 block font-mono text-xs">
-                        {link.hint}
+                        {lang === "id" ? link.hintId ?? link.hint : link.hint}
                       </span>
                     </span>
                     <ArrowUpRight className="text-ink-soft group-hover:text-ink h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

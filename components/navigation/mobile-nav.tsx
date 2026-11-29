@@ -80,12 +80,12 @@ export function MobileNav() {
         className="border-rule-strong hover:border-ink inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors lg:hidden"
       >
         <Menu />
-        Menu
+        {t.ui.menu}
       </button>
 
       <dialog
         ref={dialogRef}
-        aria-label="Navigation Menu"
+        aria-label={t.ui.navigation}
         // Klik pada backdrop mengenai elemen <dialog> itu sendiri, sedangkan
         // klik pada isi menu mengenai anak-anaknya — jadi cukup bandingkan
         // target dengan currentTarget untuk membedakan keduanya.
@@ -96,14 +96,14 @@ export function MobileNav() {
       >
         <div className="flex h-full flex-col px-6 py-5">
           <div className="flex items-center justify-between">
-            <span className="label">Navigation</span>
+            <span className="label">{t.ui.navigation}</span>
             <button
               type="button"
               onClick={close}
               className="border-rule-strong hover:border-ink inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors"
             >
               <Close />
-              Close
+              {t.ui.close}
             </button>
           </div>
 

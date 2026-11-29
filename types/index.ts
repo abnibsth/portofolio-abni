@@ -8,18 +8,24 @@
 /* Project                                                                     */
 /* -------------------------------------------------------------------------- */
 
-export type ProjectStatus = "Live" | "Selesai" | "Dalam pengembangan" | "Arsip";
+export type ProjectStatus = "Live" | "Not Deployed" | "Selesai" | "Dalam pengembangan" | "Arsip";
+
+/** `cover` is the thumbnail and fallback for every preview type. */
+export type ProjectPreviewConfig =
+  | { type: "screenshot" }
+  | { type: "figma"; url: string }
+  | { type: "live-demo"; url: string }
+  | { type: "video"; src: string; captions?: { src: string; lang: string; label: string } };
 
 export type ProjectImage = {
   /** Path relatif dari /public, contoh: "/images/projects/nama.svg" */
   src: string;
   /** Wajib diisi deskriptif — dibaca screen reader (PRD 18). */
   alt: string;
+  altId: string;
   width: number;
   height: number;
-  /** Caption opsional di bawah gambar pada galeri. */
-  caption?: string;
-};
+} & ({ caption?: never; captionId?: never } | { caption: string; captionId: string });
 
 export type ProjectSection = {
   heading: string;
@@ -27,7 +33,7 @@ export type ProjectSection = {
   body: string[];
 };
 
-export type Project = {
+type ProjectContent = {
   /** Dipakai sebagai URL: /projects/<slug> */
   slug: string;
   title: string;
@@ -49,6 +55,8 @@ export type Project = {
   /** URL repository GitHub. Kosongkan kalau private. */
   repoUrl?: string;
   cover: ProjectImage;
+  /** Defaults to the screenshot when omitted. Live demos must allow framing. */
+  preview?: ProjectPreviewConfig;
   /** Tampil di homepage bila true. Batas 3–5 project (PRD 10.2). */
   featured: boolean;
 
@@ -63,6 +71,19 @@ export type Project = {
   results: string[];
   gallery: ProjectImage[];
 };
+
+export type Project = ProjectContent & { id: ProjectCopy };
+
+export type ProjectCopy = Pick<
+  ProjectContent,
+  "title" | "summary" | "type" | "role" | "timeline" | "context" | "problem" |
+  "solution" | "contribution" | "technicalDecisions" | "challenges" | "results"
+>;
+
+export type ProjectCardData = Pick<
+  Project,
+  "slug" | "title" | "summary" | "role" | "status" | "demoUrl" | "repoUrl" | "cover" | "stack"
+> & { id: Pick<ProjectCopy, "title" | "summary" | "role"> };
 
 /* -------------------------------------------------------------------------- */
 /* Experience                                                                  */
@@ -182,6 +203,7 @@ export type SocialLink = {
   href: string;
   /** Teks pendek yang tampil di bawah label pada section Contact. */
   hint: string;
+  hintId?: string;
   /** Event analytics yang dikirim saat diklik. */
   event: AnalyticsEvent;
 };

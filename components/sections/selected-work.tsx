@@ -5,11 +5,14 @@ import { ProjectCard } from "@/components/projects/project-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { ArrowRight } from "@/components/ui/icons";
-import { featuredProjects, projects } from "@/data/projects";
+import type { ProjectCardData } from "@/types";
 
-export function SelectedWork() {
+export function SelectedWork({ featuredProjects, projectCount }: {
+  featuredProjects: ProjectCardData[];
+  projectCount: number;
+}) {
   const { t } = useLanguage();
-  const hiddenCount = projects.length - featuredProjects.length;
+  const hiddenCount = projectCount - featuredProjects.length;
 
   return (
     <section
@@ -44,7 +47,6 @@ export function SelectedWork() {
             <ProjectCard
               key={project.slug}
               project={project}
-              index={index}
               priority={index === 0}
             />
           ))}
@@ -53,7 +55,7 @@ export function SelectedWork() {
         {hiddenCount > 0 ? (
           <div className="border-rule mt-6 border-t pt-10">
             <ButtonLink href="/projects" variant="secondary">
-              {t.selectedWork.viewAll} ({projects.length})
+              {t.selectedWork.viewAll} ({projectCount})
               <ArrowRight />
             </ButtonLink>
           </div>

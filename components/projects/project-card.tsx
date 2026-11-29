@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -5,7 +7,9 @@ import { ArrowRight, ExternalLinkIcon, GitHubMark } from "@/components/ui/icons"
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { TagList } from "@/components/ui/tag";
 import { TrackedLink } from "@/components/ui/tracked-link";
-import type { Project } from "@/types";
+import { useLanguage } from "@/components/language-provider";
+import { projectLabels } from "@/data/project-labels";
+import type { ProjectCardData } from "@/types";
 
 /**
  * Kartu project ringkas 2 kolom (PRD 10.2).
@@ -17,10 +21,12 @@ export function ProjectCard({
   project,
   priority = false,
 }: {
-  project: Project;
-  index: number;
+  project: ProjectCardData;
   priority?: boolean;
 }) {
+  const { lang } = useLanguage();
+  const t = projectLabels[lang];
+  const copy = lang === "id" ? project.id : project;
   const detailHref = `/projects/${project.slug}`;
 
   return (
@@ -38,7 +44,7 @@ export function ProjectCard({
         >
           <Image
             src={project.cover.src}
-            alt={project.cover.alt || project.title}
+            alt={lang === "id" ? project.cover.altId : project.cover.alt}
             fill
             priority={priority}
             sizes="(min-width: 768px) 50vw, 100vw"
@@ -54,26 +60,26 @@ export function ProjectCard({
                 href={detailHref}
                 className="hover:underline focus:outline-none"
               >
-                {project.title}
+                {copy.title}
               </Link>
             </h3>
             <p className="font-mono text-xs text-ink-faint mt-1">
-              {project.role}
+              {copy.role}
             </p>
           </div>
           <span className="inline-flex items-center rounded-full border border-rule-strong px-2.5 py-0.5 font-mono text-[0.6875rem] text-ink-soft uppercase tracking-wider shrink-0">
-            {project.status}
+            {t.statusValues[project.status]}
           </span>
         </div>
 
         {/* Summary */}
         <p className="text-ink-soft mt-3 text-sm line-clamp-2 leading-relaxed">
-          {project.summary}
+          {copy.summary}
         </p>
 
         {/* Tech Stack Icons */}
         <div className="mt-4">
-          <TagList items={project.stack} label={`Teknologi pada ${project.title}`} />
+          <TagList items={project.stack} label={t.technologyStack} />
         </div>
       </div>
 
@@ -89,7 +95,8 @@ export function ProjectCard({
               className="text-ink-soft hover:text-ink inline-flex items-center gap-1.5 transition-colors font-medium"
             >
               <GitHubMark className="h-3.5 w-3.5" />
-              Repo
+              {t.repo}
+              <span className="sr-only">{t.opensNewTab}</span>
             </TrackedLink>
           ) : null}
         </div>
@@ -103,14 +110,15 @@ export function ProjectCard({
               external
               className="text-ink hover:underline inline-flex items-center gap-1.5 font-semibold transition-colors"
             >
-              Visit Site <ExternalLinkIcon className="h-3.5 w-3.5" />
+              {t.visitSite} <ExternalLinkIcon className="h-3.5 w-3.5" />
+              <span className="sr-only">{t.opensNewTab}</span>
             </TrackedLink>
           ) : null}
           <Link
             href={detailHref}
             className="text-ink-soft hover:text-ink link-underline inline-flex items-center gap-1.5 transition-colors font-medium"
           >
-            Case Study <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            {t.caseStudy} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>

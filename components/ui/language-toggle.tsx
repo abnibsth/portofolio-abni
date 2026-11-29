@@ -3,14 +3,15 @@
 import { useLanguage } from "@/components/language-provider";
 
 export function LanguageToggle() {
-  const { lang, toggleLang } = useLanguage();
+  const { lang, t, toggleLang } = useLanguage();
 
   return (
     <button
+      type="button"
       onClick={toggleLang}
       className="group relative inline-flex h-9 items-center gap-1.5 rounded-full border border-rule-strong/40 bg-surface px-3 font-mono text-xs font-semibold text-ink transition-all hover:border-ink hover:bg-paper active:scale-95 cursor-pointer"
-      title={`Switch to ${lang === "en" ? "Bahasa Indonesia" : "English"}`}
-      aria-label={`Switch language. Current language is ${lang.toUpperCase()}`}
+      title={t.ui.switchLanguage}
+      aria-label={t.ui.switchLanguage}
     >
       <svg
         className="h-3.5 w-3.5 text-ink-soft group-hover:text-ink transition-colors"

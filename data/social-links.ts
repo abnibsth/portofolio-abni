@@ -15,7 +15,8 @@ export const socialLinks: SocialLink[] = [
   {
     label: "LinkedIn",
     href: site.linkedinUrl,
-    hint: "Riwayat kerja & rekomendasi",
+    hint: "Work history & recommendations",
+    hintId: "Riwayat kerja & rekomendasi",
     event: "click_linkedin",
   },
   {
@@ -29,7 +30,8 @@ export const socialLinks: SocialLink[] = [
         {
           label: "X / Twitter",
           href: site.twitterUrl,
-          hint: "Catatan singkat soal ngoding",
+          hint: "Short notes on coding",
+          hintId: "Catatan singkat tentang pemrograman",
           event: "click_twitter",
         },
       ] satisfies SocialLink[])
@@ -39,7 +41,8 @@ export const socialLinks: SocialLink[] = [
         {
           label: "WhatsApp",
           href: site.whatsappUrl,
-          hint: "Untuk obrolan cepat",
+          hint: "For a quick chat",
+          hintId: "Untuk obrolan singkat",
           event: "click_whatsapp",
         },
       ] satisfies SocialLink[])

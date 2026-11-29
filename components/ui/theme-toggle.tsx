@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
 import { useTheme } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils";
  * berbasis View Transitions API (document.startViewTransition).
  */
 export function ThemeToggle({ className }: { className?: string }) {
+  const { t } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -68,7 +70,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           "inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule-strong/40 bg-surface/60 text-ink transition-colors hover:bg-surface",
           className
         )}
-        aria-label="Toggle Theme"
+        aria-label={t.ui.darkTheme}
       >
         <span className="h-4 w-4 rounded-full bg-ink/20" />
       </button>
@@ -83,8 +85,8 @@ export function ThemeToggle({ className }: { className?: string }) {
         "group relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule-strong/40 bg-surface/60 text-ink transition-all hover:border-ink hover:bg-surface active:scale-95",
         className
       )}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label={isDark ? t.ui.lightTheme : t.ui.darkTheme}
+      title={isDark ? t.ui.lightTheme : t.ui.darkTheme}
     >
       {/* Sun Icon (Mode Terang) */}
       <svg

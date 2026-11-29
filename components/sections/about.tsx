@@ -9,7 +9,7 @@ import { about } from "@/data/about";
 import { cn } from "@/lib/utils";
 
 export function About() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [currentPage, setCurrentPage] = useState(1);
   const EVENTS_PER_PAGE = 4;
   const totalPages = Math.ceil(about.events.length / EVENTS_PER_PAGE);
@@ -80,7 +80,7 @@ export function About() {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-5">
                   <span className="rounded-full bg-surface px-3 py-1 font-mono text-[0.6875rem] font-medium uppercase tracking-wider text-ink border border-rule">
-                    {event.category}
+                    {lang === "id" ? event.id.category : event.category}
                   </span>
                   <span className="text-ink-faint font-mono text-xs">
                     {event.location}
@@ -101,7 +101,7 @@ export function About() {
               </div>
 
               <p className="text-ink-soft text-sm mt-3 leading-relaxed">
-                {event.caption}
+                {lang === "id" ? event.id.caption : event.caption}
               </p>
             </SpotlightCard>
           ))}
@@ -119,7 +119,7 @@ export function About() {
                     ? "bg-ink text-paper border-ink shadow-md"
                     : "bg-paper text-ink-soft border-rule hover:border-ink hover:text-ink"
                 )}
-                aria-label={`Page ${page}`}
+                aria-label={t.ui.page(page)}
               >
                 {page}
               </button>

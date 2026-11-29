@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import { useLanguage } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 
 interface PixelAvatarProps {
@@ -19,11 +20,12 @@ interface PixelAvatarProps {
 export function PixelAvatar({
   srcInitial,
   srcHover,
-  altInitial = "Avatar Initial",
-  altHover = "Avatar Hover",
+  altInitial,
+  altHover,
   gridResolution = 10,
   className,
 }: PixelAvatarProps) {
+  const { t } = useLanguage();
   const [isHovered, setIsHovered] = useState(false);
 
   // Pre-kalkulasi grid sel dengan overlap mikro (0.25%) untuk mencegah garis sub-pixel
@@ -69,7 +71,7 @@ export function PixelAvatar({
       onClick={() => setIsHovered((prev) => !prev)}
       role="button"
       tabIndex={0}
-      aria-label="Toggle profile view"
+      aria-label={t.ui.toggleProfile}
     >
       {/* Outer Ring Ambient Glow */}
       <div
@@ -85,7 +87,7 @@ export function PixelAvatar({
         {/* Layer 1 (Bawah): Gambar A (Initial / Default) */}
         <Image
           src={srcInitial}
-          alt={altInitial}
+          alt={altInitial ?? t.ui.profilePhoto}
           fill
           priority
           sizes="(min-width: 1024px) 13rem, 16rem"
@@ -110,7 +112,7 @@ export function PixelAvatar({
             >
               <Image
                 src={srcHover}
-                alt={altHover}
+                alt={altHover ?? t.ui.profilePhoto}
                 fill
                 priority
                 sizes="(min-width: 1024px) 13rem, 16rem"
@@ -123,7 +125,7 @@ export function PixelAvatar({
         {/* Layer 3 (Atas): Full Solid Overlay Seamless Image */}
         <Image
           src={srcHover}
-          alt={altHover}
+          alt={altHover ?? t.ui.profilePhoto}
           fill
           priority
           sizes="(min-width: 1024px) 13rem, 16rem"

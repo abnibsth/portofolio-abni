@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/language-provider";
 import { ArrowUpRight, Fork, Star } from "@/components/ui/icons";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { compactNumber, formatMonthYear } from "@/lib/utils";
@@ -14,7 +17,8 @@ import type { GitHubRepository } from "@/types";
  * "0 stars" tidak memberi informasi apa pun dan justru terlihat lemah.
  */
 export function RepoCard({ repository }: { repository: GitHubRepository }) {
-  const lastUpdated = formatMonthYear(repository.updatedAt);
+  const { lang, t } = useLanguage();
+  const lastUpdated = formatMonthYear(repository.updatedAt, lang);
 
   return (
     <article className="reveal group border-rule relative isolate flex h-full flex-col border-t pt-6">
@@ -28,7 +32,7 @@ export function RepoCard({ repository }: { repository: GitHubRepository }) {
         >
           {repository.name}
           <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          <span className="sr-only">(terbuka di tab baru)</span>
+          <span className="sr-only">{t.ui.opensNewTab}</span>
         </TrackedLink>
       </h4>
 
@@ -54,14 +58,14 @@ export function RepoCard({ repository }: { repository: GitHubRepository }) {
       <dl className="text-ink-faint mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.6875rem]">
         {repository.language ? (
           <div className="flex items-center gap-1.5">
-            <dt className="sr-only">Bahasa utama</dt>
+            <dt className="sr-only">{t.github.primaryLanguage}</dt>
             <dd>{repository.language}</dd>
           </div>
         ) : null}
 
         {repository.stars > 0 ? (
           <div className="flex items-center gap-1.5">
-            <dt className="sr-only">Stars</dt>
+            <dt className="sr-only">{t.github.stars}</dt>
             <dd className="flex items-center gap-1.5">
               <Star className="h-3.5 w-3.5" />
               {compactNumber(repository.stars)}
@@ -71,7 +75,7 @@ export function RepoCard({ repository }: { repository: GitHubRepository }) {
 
         {repository.forks > 0 ? (
           <div className="flex items-center gap-1.5">
-            <dt className="sr-only">Forks</dt>
+            <dt className="sr-only">{t.github.forks}</dt>
             <dd className="flex items-center gap-1.5">
               <Fork className="h-3.5 w-3.5" />
               {compactNumber(repository.forks)}
@@ -81,8 +85,8 @@ export function RepoCard({ repository }: { repository: GitHubRepository }) {
 
         {lastUpdated ? (
           <div className="flex items-center gap-1.5">
-            <dt className="sr-only">Terakhir diperbarui</dt>
-            <dd>Diperbarui {lastUpdated}</dd>
+            <dt className="sr-only">{t.github.updated}</dt>
+            <dd>{t.github.updated} {lastUpdated}</dd>
           </div>
         ) : null}
       </dl>
@@ -97,9 +101,9 @@ export function RepoCard({ repository }: { repository: GitHubRepository }) {
           external
           className="link-underline text-ink-soft hover:text-ink relative z-10 mt-4 inline-flex w-fit items-center gap-1.5 text-xs transition-colors"
         >
-          Demo langsung
+          {t.github.liveDemo}
           <ArrowUpRight className="h-3 w-3" />
-          <span className="sr-only">(terbuka di tab baru)</span>
+          <span className="sr-only">{t.ui.opensNewTab}</span>
         </TrackedLink>
       ) : null}
     </article>
