@@ -86,6 +86,9 @@ export function TechIcon({ name, className }: { name: string; className?: string
   if (lower.includes("codeigniter") || lower === "ci 3" || lower === "ci") return renderIcon(SiCodeigniter, c, "text-[#EF4223]");
   if (lower.includes("node")) return renderIcon(SiNodedotjs, c, "text-[#339933]");
   if (lower.includes("express")) return renderIcon(SiExpress, c);
+  if (lower.includes("midtrans")) return <PaymentGatewayIcon className={cn(c, "text-[#002855] dark:text-[#60A5FA]")} />;
+  if (lower.includes("chart")) return <ChartJsIcon className={cn(c, "text-[#FF6384]")} />;
+  if (lower.includes("qr")) return <QrScannerIcon className={cn(c)} />;
   if (lower.includes("rest api") || lower.includes("api")) return <RestApiIcon className={cn(c, "text-[#00D8FF]")} />;
 
   // Database & Cloud
@@ -154,6 +157,42 @@ function RestApiIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" />
+    </svg>
+  );
+}
+
+function PaymentGatewayIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20" />
+      <path d="M6 15h4" />
+    </svg>
+  );
+}
+
+function ChartJsIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M3 3v18h18" />
+      <path d="M7 15v2" />
+      <path d="M12 11v6" />
+      <path d="M17 7v10" />
+    </svg>
+  );
+}
+
+function QrScannerIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <rect x="7" y="7" width="4" height="4" />
+      <rect x="13" y="13" width="4" height="4" />
+      <path d="M13 7h4v4" />
+      <path d="M7 13v4h4" />
     </svg>
   );
 }

@@ -11,8 +11,11 @@
 export const site = {
   /* --- Identitas ---------------------------------------------------------- */
 
-  /** [GANTI] Nama yang tampil di hero, header, dan metadata. */
+  /** [GANTI] Nama yang tampil di hero dan header. */
   name: "Abni Basit",
+
+  /** Nama lengkap untuk metadata SEO, structured data, dan copyright. */
+  fullName: "Abni Basit Munawar",
 
   /** [GANTI] Role yang kamu targetkan. Muncul persis di sebelah nama. */
   role: "Full-Stack Web Developer",
@@ -88,12 +91,16 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.abnibasit.me",
 
   /** Judul default. Halaman lain menambahkan prefix sendiri. */
-  title: "Abni Basit — Full-Stack Web Developer Portfolio",
+  title: "Abni Basit Munawar — Full-Stack Web Developer Portfolio",
 
   description:
-    "Full-stack web developer portfolio featuring selected projects, technical case studies, and real-time GitHub activity.",
+    "Official portfolio of Abni Basit Munawar (Abni Basit), a Full-Stack Web Developer in Jakarta specializing in Laravel, Next.js, React, TypeScript, and MySQL. Explore technical case studies and GitHub activity.",
 
   keywords: [
+    "Abni Basit Munawar",
+    "Abni Basit",
+    "Abni",
+    "Abni Basit Portfolio",
     "Full-Stack Web Developer",
     "Web Developer",
     "Frontend Developer",

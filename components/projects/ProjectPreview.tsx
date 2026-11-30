@@ -58,12 +58,13 @@ export function ProjectPreview({
     embed.search = link.search;
     embed.searchParams.set("embed-host", "abni-portfolio");
     embed.searchParams.set("scaling", "contain");
+    const isShowcase = preview.kind === "showcase";
 
     return (
       <InteractiveProjectPreview
         title={localizedTitle}
-        label={t.figma}
-        launchLabel={t.launchFigma}
+        label={isShowcase ? t.figmaShowcase : t.figma}
+        launchLabel={isShowcase ? t.launchFigmaShowcase : t.launchFigma}
         source={{
           type: "iframe",
           src: embed.href,

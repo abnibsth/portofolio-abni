@@ -60,7 +60,7 @@ export function SiteFooter() {
 
         {/* Bottom copyright bar */}
         <div className="border-t border-rule flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between text-ink-faint font-mono text-xs">
-          <p>© {site.copyrightYear} {site.name}</p>
+          <p>© {site.copyrightYear} {site.fullName}</p>
           <p>{t.footer.copyright}</p>
         </div>
       </Container>

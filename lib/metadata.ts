@@ -50,7 +50,8 @@ export function personJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: site.name,
+    name: site.fullName,
+    alternateName: [site.name, "Abni", site.githubUsername],
     jobTitle: site.role,
     description: site.tagline,
     url: site.url,
@@ -91,7 +92,7 @@ export function projectJsonLd({
     keywords: stack.join(", "),
     author: {
       "@type": "Person",
-      name: site.name,
+      name: site.fullName,
       url: site.url,
     },
   };

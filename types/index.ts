@@ -13,7 +13,7 @@ export type ProjectStatus = "Live" | "Not Deployed" | "Selesai" | "Dalam pengemb
 /** `cover` is the thumbnail and fallback for every preview type. */
 export type ProjectPreviewConfig =
   | { type: "screenshot" }
-  | { type: "figma"; url: string }
+  | { type: "figma"; url: string; kind?: "prototype" | "showcase" }
   | { type: "live-demo"; url: string }
   | { type: "video"; src: string; captions?: { src: string; lang: string; label: string } };
 
@@ -31,6 +31,58 @@ export type ProjectSection = {
   heading: string;
   /** Tiap item = satu paragraf. */
   body: string[];
+};
+
+export type ProjectRoleFeatureGroup = {
+  role: string;
+  access: string;
+  summary: string;
+  features: Array<{
+    title: string;
+    description: string;
+  }>;
+};
+
+export type ProjectArchitectureNode = {
+  id: string;
+  label: string;
+  sublabel: string;
+  detail: string;
+  layer: "client" | "server" | "external";
+};
+
+export type ProjectArchitectureFlow = {
+  from: string;
+  to: string;
+  protocol: string;
+  note: string;
+};
+
+export type ProjectArchitecture = {
+  summary: string;
+  nodes: ProjectArchitectureNode[];
+  flows: ProjectArchitectureFlow[];
+  syncNote: string;
+};
+
+export type ProjectWorkflowStep = {
+  step: string;
+  title: string;
+  detail: string;
+};
+
+export type ProjectPaymentBranch = {
+  name: string;
+  tag: string;
+  steps: string[];
+};
+
+export type ProjectWorkflow = {
+  sectionTitle?: string;
+  summary: string;
+  steps: ProjectWorkflowStep[];
+  paymentBranchesTitle: string;
+  paymentBranches: ProjectPaymentBranch[];
 };
 
 type ProjectContent = {
@@ -65,6 +117,9 @@ type ProjectContent = {
   problem: string[];
   solution: string[];
   contribution: string[];
+  roleFeatures?: ProjectRoleFeatureGroup[];
+  architecture?: ProjectArchitecture;
+  workflow?: ProjectWorkflow;
   technicalDecisions: ProjectSection[];
   challenges: ProjectSection[];
   /** Hasil terukur atau learning outcome. */
@@ -76,8 +131,21 @@ export type Project = ProjectContent & { id: ProjectCopy };
 
 export type ProjectCopy = Pick<
   ProjectContent,
-  "title" | "summary" | "type" | "role" | "timeline" | "context" | "problem" |
-  "solution" | "contribution" | "technicalDecisions" | "challenges" | "results"
+  | "title"
+  | "summary"
+  | "type"
+  | "role"
+  | "timeline"
+  | "context"
+  | "problem"
+  | "solution"
+  | "contribution"
+  | "roleFeatures"
+  | "architecture"
+  | "workflow"
+  | "technicalDecisions"
+  | "challenges"
+  | "results"
 >;
 
 export type ProjectCardData = Pick<

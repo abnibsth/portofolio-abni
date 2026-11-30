@@ -10,6 +10,11 @@ import {
   DashList,
   Paragraphs,
 } from "@/components/projects/case-study-block";
+import {
+  OrderWorkflowDiagram,
+  RoleFeaturesList,
+  SystemArchitectureDiagram,
+} from "@/components/projects/project-case-visuals";
 import { Container } from "@/components/ui/container";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitHubMark } from "@/components/ui/icons";
 import { TagList } from "@/components/ui/tag";
@@ -22,30 +27,145 @@ type NextProject = Pick<Project, "slug" | "title" | "summary"> & {
 };
 
 const caseStudySections = [
-  ["01", "context"],
-  ["02", "problem"],
-  ["03", "solution"],
-  ["04", "contribution"],
+  "context",
+  "problem",
+  "solution",
+  "contribution",
 ] as const;
 
-const caseStudyTopics = [
-  ["06", "technicalDecisions"],
-  ["07", "challenges"],
-] as const;
+const caseStudyTopics = ["technicalDecisions", "challenges"] as const;
 
 export function ProjectDetail({
   project,
   next,
+  hasFigmaShowcase = false,
   children,
 }: {
   project: Omit<Project, "preview" | "cover">;
   next?: NextProject;
+  hasFigmaShowcase?: boolean;
   children: ReactNode;
 }) {
   const { lang } = useLanguage();
   const t = projectLabels[lang];
   const copy = lang === "id" ? project.id : project;
   const nextCopy = lang === "id" ? next?.id : next;
+
+  const metaRows: Array<[string, string]> = [
+    [t.role, copy.role],
+    [t.timeline, copy.timeline],
+    [t.status, t.statusValues[project.status]],
+    ...(hasFigmaShowcase ? [[t.showcase, t.showcaseAvailable] as [string, string]] : []),
+  ];
+
+  const blocks: Array<{ key: string; title: string; content: ReactNode }> = [
+    ...caseStudySections.map((field) => ({
+      key: field,
+      title: t[field],
+      content: <Paragraphs items={copy[field]} />,
+    })),
+    ...(copy.roleFeatures && copy.roleFeatures.length > 0
+      ? [
+          {
+            key: "roleFeatures",
+            title: t.keyFeatures,
+            content: <RoleFeaturesList groups={copy.roleFeatures} />,
+          },
+        ]
+      : []),
+    ...(copy.architecture
+      ? [
+          {
+            key: "architecture",
+            title: t.systemArchitecture,
+            content: (
+              <SystemArchitectureDiagram
+                architecture={copy.architecture}
+                labels={{
+                  ...t.layers,
+                  communicationNote: t.communicationNote,
+                }}
+                title={`${copy.title} — ${t.systemArchitecture}`}
+              />
+            ),
+          },
+        ]
+      : []),
+    ...(copy.workflow
+      ? [
+          {
+            key: "workflow",
+            title: copy.workflow.sectionTitle ?? t.orderWorkflow,
+            content: <OrderWorkflowDiagram workflow={copy.workflow} />,
+          },
+        ]
+      : []),
+    ...(copy.results.length > 0
+      ? [
+          {
+            key: "results",
+            title: t.results,
+            content: <DashList items={copy.results} />,
+          },
+        ]
+      : []),
+    ...caseStudyTopics.flatMap((field) =>
+      copy[field].length > 0
+        ? [
+            {
+              key: field,
+              title: t[field],
+              content: (
+                <div className="space-y-9">
+                  {copy[field].map((topic) => (
+                    <div key={topic.heading}>
+                      <h3 className="font-mono text-sm">{topic.heading}</h3>
+                      <div className="mt-3">
+                        <Paragraphs items={topic.body} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ),
+            },
+          ]
+        : [],
+    ),
+    ...(project.gallery.length > 0
+      ? [
+          {
+            key: "gallery",
+            title: t.gallery,
+            content: (
+              <div className="space-y-10">
+                {project.gallery.map((image) => {
+                  const caption = lang === "id" ? image.captionId : image.caption;
+                  return (
+                    <figure key={image.src}>
+                      <div className="bg-surface overflow-hidden">
+                        <Image
+                          src={image.src}
+                          alt={lang === "id" ? image.altId : image.alt}
+                          width={image.width}
+                          height={image.height}
+                          sizes="(min-width: 1024px) 55vw, 100vw"
+                          className="h-auto w-full"
+                        />
+                      </div>
+                      {caption ? (
+                        <figcaption className="text-ink-faint mt-3 font-mono text-xs">
+                          {caption}
+                        </figcaption>
+                      ) : null}
+                    </figure>
+                  );
+                })}
+              </div>
+            ),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <>
@@ -113,11 +233,7 @@ export function ProjectDetail({
             </div>
 
             <dl className="divide-rule border-rule min-w-0 divide-y border-t lg:col-span-4 lg:border-t-0">
-              {[
-                [t.role, copy.role],
-                [t.timeline, copy.timeline],
-                [t.status, t.statusValues[project.status]],
-              ].map(([label, value]) => (
+              {metaRows.map(([label, value]) => (
                 <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 py-3.5">
                   <dt className="label">{label}</dt>
                   <dd className="text-ink-soft text-sm">{value}</dd>
@@ -135,60 +251,15 @@ export function ProjectDetail({
           {children}
 
           <div className="mt-16">
-            {caseStudySections.map(([index, field]) => (
-              <CaseStudyBlock key={field} index={index} title={t[field]}>
-                <Paragraphs items={copy[field]} />
+            {blocks.map((block, idx) => (
+              <CaseStudyBlock
+                key={block.key}
+                index={String(idx + 1).padStart(2, "0")}
+                title={block.title}
+              >
+                {block.content}
               </CaseStudyBlock>
             ))}
-            {copy.results.length > 0 ? (
-              <CaseStudyBlock index="05" title={t.results}>
-                <DashList items={copy.results} />
-              </CaseStudyBlock>
-            ) : null}
-            {caseStudyTopics.map(([index, field]) =>
-              copy[field].length > 0 ? (
-                <CaseStudyBlock key={field} index={index} title={t[field]}>
-                  <div className="space-y-9">
-                    {copy[field].map((topic) => (
-                      <div key={topic.heading}>
-                        <h3 className="font-mono text-sm">{topic.heading}</h3>
-                        <div className="mt-3">
-                          <Paragraphs items={topic.body} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </CaseStudyBlock>
-              ) : null,
-            )}
-            {project.gallery.length > 0 ? (
-              <CaseStudyBlock index="08" title={t.gallery}>
-                <div className="space-y-10">
-                  {project.gallery.map((image) => {
-                    const caption = lang === "id" ? image.captionId : image.caption;
-                    return (
-                      <figure key={image.src}>
-                        <div className="bg-surface overflow-hidden">
-                          <Image
-                            src={image.src}
-                            alt={lang === "id" ? image.altId : image.alt}
-                            width={image.width}
-                            height={image.height}
-                            sizes="(min-width: 1024px) 55vw, 100vw"
-                            className="h-auto w-full"
-                          />
-                        </div>
-                        {caption ? (
-                          <figcaption className="text-ink-faint mt-3 font-mono text-xs">
-                            {caption}
-                          </figcaption>
-                        ) : null}
-                      </figure>
-                    );
-                  })}
-                </div>
-              </CaseStudyBlock>
-            ) : null}
           </div>
         </Container>
       </article>

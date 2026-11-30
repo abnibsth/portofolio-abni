@@ -64,7 +64,11 @@ export default async function ProjectDetailPage({
         }}
       />
       <ProjectViewTracker slug={project.slug} />
-      <ProjectDetail project={detail} next={nextLink}>
+      <ProjectDetail
+        project={detail}
+        next={nextLink}
+        hasFigmaShowcase={preview?.type === "figma" && preview.kind === "showcase"}
+      >
         <ProjectPreview title={project.title} titleId={project.id.title} cover={cover} preview={preview} />
       </ProjectDetail>
     </>
