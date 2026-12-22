@@ -100,7 +100,11 @@ export function VerifiedBadge({ className, label }: IconProps & { label: string 
       viewBox="0 0 24 24"
       role="img"
       aria-label={label}
-      className={cn("h-7 w-7 text-[#1D9BF0] shrink-0 inline-block align-middle", className)}
+      // Tanpa ukuran bawaan: `cn` di proyek ini hanya menggabung string, bukan
+      // tailwind-merge, jadi `h-7 w-7` di sini akan bertabrakan dengan ukuran
+      // yang dikirim pemanggil dan pemenangnya ditentukan urutan CSS, bukan
+      // urutan class. Setiap pemanggil menentukan ukurannya sendiri.
+      className={cn("shrink-0 text-[#1D9BF0]", className)}
     >
       <path
         fill="#1D9BF0"

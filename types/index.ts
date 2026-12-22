@@ -10,6 +10,19 @@
 
 export type ProjectStatus = "Live" | "Not Deployed" | "Selesai" | "Dalam pengembangan" | "Arsip";
 
+/**
+ * Kategori kasar untuk filter di halaman arsip.
+ *
+ * Sengaja dibuat lebih luas daripada field `type` yang deskriptif: `type`
+ * dipakai untuk dibaca manusia di halaman detail ("Coffee Shop Ordering & POS
+ * Platform"), sementara kategori harus cukup umum supaya beberapa project bisa
+ * berbagi satu kelompok. Filter yang setiap pilihannya hanya berisi satu
+ * project tidak ada gunanya.
+ *
+ * Teks tampilannya ada di data/project-labels.ts (EN & ID).
+ */
+export type ProjectCategory = "fullstack" | "ai" | "tool";
+
 /** `cover` is the thumbnail and fallback for every preview type. */
 export type ProjectPreviewConfig =
   | { type: "screenshot" }
@@ -109,8 +122,15 @@ type ProjectContent = {
   cover: ProjectImage;
   /** Defaults to the screenshot when omitted. Live demos must allow framing. */
   preview?: ProjectPreviewConfig;
+  /** Kategori untuk filter di /projects. */
+  category: ProjectCategory;
   /** Tampil di homepage bila true. Batas 3–5 project (PRD 10.2). */
   featured: boolean;
+  /**
+   * Urutan tampil, kecil lebih dulu. Dipakai di homepage maupun arsip, jadi
+   * urutannya konsisten dan tidak bergantung pada posisi di dalam array.
+   */
+  order: number;
 
   /* --- Isi case study (PRD 10.3) --- */
   context: string[];
@@ -150,7 +170,16 @@ export type ProjectCopy = Pick<
 
 export type ProjectCardData = Pick<
   Project,
-  "slug" | "title" | "summary" | "role" | "status" | "demoUrl" | "repoUrl" | "cover" | "stack"
+  | "slug"
+  | "title"
+  | "summary"
+  | "role"
+  | "status"
+  | "demoUrl"
+  | "repoUrl"
+  | "cover"
+  | "stack"
+  | "category"
 > & { id: Pick<ProjectCopy, "title" | "summary" | "role"> };
 
 /* -------------------------------------------------------------------------- */
@@ -180,6 +209,12 @@ export type Experience = {
   /** Utamakan pencapaian, bukan daftar tugas (PRD 10.6). */
   achievements: string[];
   stack: string[];
+  /**
+   * [OPSIONAL] Produk yang benar-benar tayang dari peran ini. Bukti yang bisa
+   * diklik jauh lebih kuat daripada deskripsi pekerjaan — pastikan URL-nya
+   * hidup, karena tautan mati di portofolio justru merugikan.
+   */
+  links?: Array<{ label: string; href: string }>;
 };
 
 /* -------------------------------------------------------------------------- */

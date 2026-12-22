@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useLanguage } from "@/components/language-provider";
 import { useTheme } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
@@ -12,11 +12,6 @@ import { cn } from "@/lib/utils";
 export function ThemeToggle({ className }: { className?: string }) {
   const { t } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const isDark = resolvedTheme === "dark";
 
@@ -62,21 +57,6 @@ export function ThemeToggle({ className }: { className?: string }) {
     });
   };
 
-  if (!mounted) {
-    return (
-      <button
-        type="button"
-        className={cn(
-          "inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule-strong/40 bg-surface/60 text-ink transition-colors hover:bg-surface",
-          className
-        )}
-        aria-label={t.ui.darkTheme}
-      >
-        <span className="h-4 w-4 rounded-full bg-ink/20" />
-      </button>
-    );
-  }
-
   return (
     <button
       type="button"
@@ -85,15 +65,17 @@ export function ThemeToggle({ className }: { className?: string }) {
         "group relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule-strong/40 bg-surface/60 text-ink transition-all hover:border-ink hover:bg-surface active:scale-95",
         className
       )}
+      // Label dibiarkan mengikuti state React. Isinya baru akurat setelah
+      // hidrasi, dan itu tidak terlihat oleh siapa pun — sedangkan ikonnya
+      // digerakkan CSS supaya tidak ada kedipan sebelum React aktif.
+      suppressHydrationWarning
       aria-label={isDark ? t.ui.lightTheme : t.ui.darkTheme}
       title={isDark ? t.ui.lightTheme : t.ui.darkTheme}
     >
-      {/* Sun Icon (Mode Terang) */}
+      {/* Sun Icon (Mode Terang) — disembunyikan oleh kelas .dark pada <html>,
+          yang sudah dipasang skrip anti-kedip sebelum paint pertama. */}
       <svg
-        className={cn(
-          "h-4 w-4 shrink-0 transition-all duration-300",
-          isDark ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
-        )}
+        className="h-4 w-4 shrink-0 rotate-0 scale-100 opacity-100 transition-all duration-300 dark:rotate-90 dark:scale-0 dark:opacity-0"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -114,10 +96,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 
       {/* Moon Icon (Mode Gelap) */}
       <svg
-        className={cn(
-          "absolute h-4 w-4 shrink-0 transition-all duration-300",
-          isDark ? "rotate-0 scale-100 opacity-100 text-yellow-400" : "-rotate-90 scale-0 opacity-0"
-        )}
+        className="absolute h-4 w-4 shrink-0 -rotate-90 scale-0 opacity-0 transition-all duration-300 dark:rotate-0 dark:scale-100 dark:text-yellow-400 dark:opacity-100"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

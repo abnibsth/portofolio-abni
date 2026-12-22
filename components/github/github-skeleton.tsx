@@ -18,7 +18,7 @@
  * dinamis, misalnya `cacheLife('seconds')` atau menghapus `use cache`. Saat itu,
  * bungkus <GitHubSection /> di app/page.tsx seperti ini:
  *
- *     <Section id="github" index="05" label="Building in Public" title="Aktivitas GitHub">
+ *     <Section id="github" index="06" label="Building in Public" title="Aktivitas GitHub">
  *       <Suspense fallback={<GitHubSkeleton />}>
  *         <GitHubContent />
  *       </Suspense>

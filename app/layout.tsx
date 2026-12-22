@@ -7,6 +7,10 @@ import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/layout/skip-link";
+import { AnimatedCursor } from "@/components/ui/animated-cursor";
+import { LanguageProvider } from "@/components/language-provider";
+import { ScrollRevealProvider } from "@/components/scroll-reveal-provider";
+import { ThemeProvider } from "@/components/theme-provider";
 import { site } from "@/data/site";
 
 import "./globals.css";
@@ -31,12 +35,16 @@ const geistMono = Geist_Mono({
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+/** Token Bing Webmaster Tools. Situs ini baru terdaftar di Google. */
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: site.title,
-    template: `%s — ${site.name}`,
+    // Nama lengkap, supaya judul setiap halaman dalam ("Kulkas Berisi — Abni
+    // Basit Munawar") ikut jadi sinyal untuk pencarian nama lengkap.
+    template: `%s — ${site.fullName}`,
   },
   description: site.description,
   keywords: [...site.keywords],
@@ -44,13 +52,20 @@ export const metadata: Metadata = {
   creator: site.fullName,
   alternates: { canonical: "/" },
   verification: {
-    google: "D7SKv9LxuJjfhYWoG7O18GGzx0rMK5RFwsaL6gi4eds",
+    // Env var-nya dulu dibaca tapi tidak pernah dipakai, sementara kodenya
+    // mengunci satu token. Kini token domain ini jadi nilai bawaan dan bisa
+    // ditimpa lewat environment variable saat deploy ke domain lain.
+    google:
+      googleVerification ?? "D7SKv9LxuJjfhYWoG7O18GGzx0rMK5RFwsaL6gi4eds",
+    // Tag-nya hanya ditulis kalau token-nya diisi, jadi tidak ada meta kosong
+    // saat variabel ini belum diset.
+    ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
   },
-  icons: {
-    icon: "/images/abni-photo.jpg",
-    shortcut: "/images/abni-photo.jpg",
-    apple: "/images/abni-photo.jpg",
-  },
+  // Ikon sengaja tidak di-override di sini. Next.js otomatis mendeteksi
+  // `app/icon.tsx` + `app/apple-icon.tsx` dan menuliskan <link rel="icon">
+  // yang benar — lengkap dengan hash cache-busting. Menunjuk langsung ke
+  // foto JPEG 222 KB seperti sebelumnya membuat browser mengunduh berkas
+  // besar hanya untuk kotak 32×32, dan sebagian browser menolaknya.
   openGraph: {
     type: "website",
     locale: site.locale,
@@ -71,38 +86,64 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * `colorScheme: "light dark"` memberi tahu browser bahwa situs ini mendukung
+ * kedua mode, sehingga scrollbar, kolom input, dan kontrol form bawaan ikut
+ * gelap saat tema gelap aktif — sebelumnya dipaksa `"light"` sehingga UI
+ * bawaan browser tetap putih di tengah halaman hitam.
+ *
+ * `theme-color` tidak diekspor di sini karena temanya dipilih manual lewat
+ * localStorage, bukan mengikuti `prefers-color-scheme`. Tag-nya dirender di
+ * <head> lalu disinkronkan oleh skrip anti-kedip di bawah dan ThemeProvider.
+ */
 export const viewport: Viewport = {
-  themeColor: "#faf9f6",
-  colorScheme: "light",
+  colorScheme: "light dark",
 };
 
-import { AnimatedCursor } from "@/components/ui/animated-cursor";
-import { LanguageProvider } from "@/components/language-provider";
-import { ScrollRevealProvider } from "@/components/scroll-reveal-provider";
-import { ThemeProvider } from "@/components/theme-provider";
+/** Dibaca oleh skrip anti-kedip dan ThemeProvider. Samakan dengan globals.css. */
+const THEME_COLORS = { light: "#faf9f6", dark: "#0b0b0b" } as const;
+
+/**
+ * Skrip anti-kedip (FOUC). Dijalankan sebelum paint pertama, sehingga pembaca
+ * yang memilih tema gelap atau bahasa Indonesia tidak lagi melihat kilatan
+ * tampilan terang/Inggris sepersekian detik setiap kali memuat halaman.
+ *
+ * Harus tetap inline dan sinkron — kalau dipindah ke useEffect, kedipnya
+ * kembali. Dibungkus try/catch karena localStorage bisa dilarang di mode
+ * privat atau saat cookie pihak ketiga diblokir.
+ */
+const noFlashScript = `
+(function(){try{
+  var d=document.documentElement;
+  var t=localStorage.getItem("theme")||"light";
+  var dark=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  d.classList.toggle("dark",dark);
+  d.setAttribute("data-theme",dark?"dark":"light");
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute("content",dark?"${THEME_COLORS.dark}":"${THEME_COLORS.light}");
+  var l=localStorage.getItem("portfolio_lang");
+  if(l==="en"||l==="id")d.lang=l;
+}catch(e){}})();
+`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
+    // suppressHydrationWarning: skrip anti-kedip di bawah sengaja mengubah
+    // `class`, `data-theme`, dan `lang` sebelum React hidrasi, jadi markup
+    // server dan klien memang berbeda di atribut-atribut itu saja.
     <html
       lang={site.lang}
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <head>
-        <link rel="icon" href="/images/abni-photo.jpg" type="image/jpeg" sizes="any" />
-        <link rel="shortcut icon" href="/images/abni-photo.jpg" type="image/jpeg" />
-        <link rel="apple-touch-icon" href="/images/abni-photo.jpg" />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
+        <meta name="theme-color" content={THEME_COLORS.light} />
+        <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
       </head>
       <body className="flex min-h-dvh flex-col bg-paper text-ink transition-colors duration-200">
-        <ThemeProvider defaultTheme="light" attribute="class">
+        <ThemeProvider defaultTheme="light">
           <LanguageProvider>
             <AnimatedCursor />
             <ScrollRevealProvider>

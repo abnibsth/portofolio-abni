@@ -19,11 +19,13 @@ export function Marquee({
       className="flex shrink-0 items-center gap-3 pr-3"
     >
       {items.map((item) => (
+        // Pita berhenti berjalan saat di-hover (lihat globals.css), jadi pil
+        // yang terangkat di bawah kursor terasa langsung merespons.
         <span
           key={item}
-          className="border-rule bg-surface text-ink-soft inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-sm whitespace-nowrap"
+          className="group/chip border-rule bg-surface text-ink-soft hover:border-ink hover:text-ink inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-sm whitespace-nowrap transition-[color,border-color,transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
-          <TechIcon name={item} className="h-4 w-4 shrink-0" />
+          <TechIcon name={item} className="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover/chip:scale-110" />
           <span>{item}</span>
         </span>
       ))}

@@ -20,6 +20,8 @@ export const projects: Project[] = [
       url: "https://www.figma.com/proto/HoFAXlniuvF5wmyuoXhG3c/kulkas-berisi?scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&node-id=14-259",
     },
     repoUrl: "https://github.com/abnibsth/kulkasberisi",
+    category: "ai",
+    order: 3,
     featured: true,
     cover: {
       src: "/images/kulkasberisi.png",
@@ -111,6 +113,8 @@ export const projects: Project[] = [
       url: "https://www.figma.com/proto/Nob1VDFU4VqQGbXVsdUKEt/ngopiGo?node-id=16-2&p=f&t=b6dtjcDV7laoH0Ah-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
     },
     repoUrl: "https://github.com/abnibsth/ngopi-go",
+    category: "fullstack",
+    order: 4,
     featured: true,
     cover: {
       src: "/images/ngopigo.png",
@@ -481,6 +485,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "REST API", "Vercel"],
     demoUrl: "https://cek-api.vercel.app/",
     repoUrl: "https://github.com/abnibsth/cek-api",
+    category: "tool",
+    order: 2,
     featured: true,
     cover: {
       src: "/images/cekapi.png",
@@ -570,6 +576,8 @@ export const projects: Project[] = [
       url: "https://www.figma.com/proto/P1yfFo7jmpXe1fz8h1sTRB/Pelita-Hati?node-id=6-23&p=f&t=6D5RdFsNRIsXd4DO-1&scaling=min-zoom&content-scaling=fixed&page-id=4%3A2",
     },
     repoUrl: "https://github.com/abnibsth/pelita-hati",
+    category: "fullstack",
+    order: 1,
     featured: true,
     cover: {
       src: "/images/pelita-hati.png",
@@ -908,12 +916,28 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((project) => project.featured);
+/** Batas project yang tampil di homepage (PRD 10.2: 3–5 project). */
+export const FEATURED_LIMIT = 4;
+
+const byOrder = (a: Project, b: Project) => a.order - b.order;
+
+/** Semua project, selalu urut sesuai `order`. Dipakai halaman arsip. */
+export const orderedProjects = [...projects].sort(byOrder);
+
+/**
+ * Project yang tampil di homepage: hanya yang ditandai `featured`, urut sesuai
+ * `order`, dan dipotong di FEATURED_LIMIT. Pemotongan dilakukan di sini, bukan
+ * di komponen, supaya batasnya tidak bisa terlewat oleh pemanggil baru.
+ */
+export const featuredProjects = orderedProjects
+  .filter((project) => project.featured)
+  .slice(0, FEATURED_LIMIT);
 
 export function toProjectCardData(project: Project): ProjectCardData {
-  const { slug, title, summary, role, status, demoUrl, repoUrl, cover, stack, id } = project;
+  const { slug, title, summary, role, status, demoUrl, repoUrl, cover, stack, category, id } =
+    project;
   return {
-    slug, title, summary, role, status, demoUrl, repoUrl, cover, stack,
+    slug, title, summary, role, status, demoUrl, repoUrl, cover, stack, category,
     id: { title: id.title, summary: id.summary, role: id.role },
   };
 }

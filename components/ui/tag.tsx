@@ -13,14 +13,22 @@ export function Tag({
   emphasis = false,
   className,
   name,
+  title,
+  showIcon = true,
 }: {
   children: React.ReactNode;
   emphasis?: boolean;
   className?: string;
   name?: string;
+  title?: string;
+  /**
+   * Set false untuk tag yang isinya bukan nama teknologi — misalnya tag
+   * ringkasan "+3". Tanpa ini, ikon akan ditebak dari teksnya.
+   */
+  showIcon?: boolean;
 }) {
-  let iconName = name;
-  if (!iconName) {
+  let iconName = showIcon ? name : undefined;
+  if (showIcon && !iconName) {
     if (typeof children === "string") {
       iconName = children;
     } else if (Array.isArray(children)) {
@@ -33,6 +41,7 @@ export function Tag({
 
   return (
     <span
+      title={title}
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs transition-colors",
         emphasis
@@ -53,22 +62,59 @@ export function TagList({
   className,
   emphasis = false,
   label,
+  max,
+  overflowLabel,
+  overflowTitle,
 }: {
   items: string[];
   className?: string;
   emphasis?: boolean;
   /** Label untuk screen reader, contoh: "Teknologi yang dipakai". */
   label?: string;
+  /**
+   * [OPSIONAL] Batas tag yang ditampilkan. Sisanya diringkas jadi satu tag
+   * "+N". Tanpa nilai ini semua tag ditampilkan, jadi pemakaian lama
+   * (misalnya di section Experience) tidak berubah perilakunya.
+   */
+  max?: number;
+  /** Teks tag ringkasan, contoh: (n) => `+${n}`. */
+  overflowLabel?: (count: number) => string;
+  /** Teks lengkap untuk screen reader & tooltip tag ringkasan. */
+  overflowTitle?: (count: number) => string;
 }) {
   if (items.length === 0) return null;
 
+  const limit = max && max > 0 ? max : items.length;
+  const shown = items.slice(0, limit);
+  const hidden = items.length - shown.length;
+
   return (
     <ul className={cn("flex flex-wrap gap-2", className)} aria-label={label}>
-      {items.map((item) => (
+      {shown.map((item) => (
         <li key={item}>
           <Tag emphasis={emphasis}>{item}</Tag>
         </li>
       ))}
+
+      {hidden > 0 ? (
+        <li>
+          {/* Nama teknologi yang disembunyikan tetap dimasukkan sebagai title
+              dan teks screen reader, supaya informasinya tidak hilang — hanya
+              dirapikan secara visual. */}
+          <Tag
+            showIcon={false}
+            className="cursor-default"
+            title={items.slice(limit).join(", ")}
+          >
+            {overflowLabel ? overflowLabel(hidden) : `+${hidden}`}
+            <span className="sr-only">
+              {" "}
+              ({overflowTitle ? overflowTitle(hidden) : `${hidden} more`}:{" "}
+              {items.slice(limit).join(", ")})
+            </span>
+          </Tag>
+        </li>
+      ) : null}
     </ul>
   );
 }

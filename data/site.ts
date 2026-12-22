@@ -54,8 +54,13 @@ export const site = {
   /** [GANTI] Username GitHub — dipakai untuk memanggil GitHub API. */
   githubUsername: "abnibsth",
 
-  /** [GANTI] URL profil LinkedIn lengkap. */
-  linkedinUrl: "https://www.linkedin.com/in/abni-basit-munawar-47210a286/",
+  /**
+   * [GANTI] URL profil LinkedIn lengkap.
+   * Memakai vanity URL yang sudah dirapikan, bukan lagi versi berakhiran ID
+   * acak. URL ini juga masuk ke `sameAs` pada structured data, yang dipakai
+   * mesin pencari untuk menghubungkan situs ini dengan profil LinkedIn-mu.
+   */
+  linkedinUrl: "https://www.linkedin.com/in/abni-basit-munawar/",
 
   /**
    * [OPSIONAL] Isi kalau punya. Set ke null untuk menyembunyikan link-nya.

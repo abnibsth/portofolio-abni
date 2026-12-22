@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/language-provider";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
 import { TagList } from "@/components/ui/tag";
 import { experiences } from "@/data/experience";
@@ -58,6 +59,27 @@ export function ExperienceSection() {
                     </li>
                   ))}
                 </ul>
+
+                {item.links?.length ? (
+                  <div className="mt-5">
+                    <p className="label">{t.experience.shipped}</p>
+                    <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2">
+                      {item.links.map((link) => (
+                        <li key={link.href}>
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="link-underline text-ink hover:text-ink-soft inline-flex items-center gap-1.5 text-sm transition-colors"
+                          >
+                            {link.label}
+                            <ArrowUpRight className="size-3.5 shrink-0" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
 
                 <TagList
                   items={item.stack}

@@ -13,7 +13,11 @@ import { site } from "@/data/site";
 import { compactNumber, formatMonthYear } from "@/lib/utils";
 
 type ContributionData = {
-  svg: string | null;
+  /** Animasi ular dari data asli. `null` selama workflow-nya belum jalan. */
+  snakeSvg: string | null;
+  /** Grafik ghchart sebagai cadangan. */
+  fallbackSvg: string | null;
+  /** 0 bila GITHUB_TOKEN tidak diset — keterangan otomatis tanpa angka. */
   totalContributions: number;
 };
 
@@ -102,41 +106,25 @@ export function GitHubSection({ data, chartData }: { data: GitHubData; chartData
         </h3>
 
         <div className="rounded-2xl border border-rule-strong/40 bg-surface p-4 sm:p-7 shadow-sm">
-          <div className="github-arcade relative">
-            {/* Overlay dekoratif Snake arcade */}
-            <div className="github-arcade__overlay" aria-hidden="true">
-              <div className="github-arcade__snake-head">
-                <div className="github-arcade__snake-eyes">
-                  <span className="github-arcade__snake-eye" />
-                  <span className="github-arcade__snake-eye" />
-                </div>
-              </div>
-
-              <div className="github-arcade__snake-body github-arcade__snake-body--1" />
-              <div className="github-arcade__snake-body github-arcade__snake-body--2" />
-              <div className="github-arcade__snake-body github-arcade__snake-body--3" />
-              <div className="github-arcade__snake-body github-arcade__snake-body--4" />
-              <div className="github-arcade__snake-body github-arcade__snake-body--5" />
-              <div className="github-arcade__snake-body github-arcade__snake-body--6" />
-
-              <span className="github-arcade__snake-food github-arcade__snake-food--1" />
-              <span className="github-arcade__snake-food github-arcade__snake-food--2" />
-              <span className="github-arcade__snake-food github-arcade__snake-food--3" />
-              <span className="github-arcade__snake-food github-arcade__snake-food--4" />
-            </div>
-
-            {chartData.svg ? (
-              <div
-                className="w-full overflow-x-auto pb-2 [&_svg]:min-w-[650px] [&_svg]:w-full [&_svg]:h-auto scrollbar-thin"
-                dangerouslySetInnerHTML={{ __html: chartData.svg }}
-              />
+          {/* Ular hasil Platane/snk memakan sel kontribusi yang sebenarnya.
+              Selama workflow-nya belum pernah jalan, SVG ini belum ada dan
+              grafik statis di bawahnya yang dipakai. */}
+          <div
+            className="github-snake w-full overflow-x-auto pb-2 [&_svg]:h-auto [&_svg]:w-full [&_svg]:min-w-[650px]"
+            role="img"
+            aria-label={t.github.chartAlt(site.githubUsername)}
+          >
+            {chartData.snakeSvg ? (
+              <div dangerouslySetInnerHTML={{ __html: chartData.snakeSvg }} />
+            ) : chartData.fallbackSvg ? (
+              <div dangerouslySetInnerHTML={{ __html: chartData.fallbackSvg }} />
             ) : (
               <Image
                 src={`https://ghchart.rshah.org/216e39/${site.githubUsername}`}
                 alt={t.github.chartAlt(site.githubUsername)}
                 width={860}
                 height={128}
-                className="w-full h-auto"
+                className="h-auto w-full"
                 unoptimized
               />
             )}

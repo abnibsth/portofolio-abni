@@ -12,7 +12,6 @@ export function SelectedWork({ featuredProjects, projectCount }: {
   projectCount: number;
 }) {
   const { t } = useLanguage();
-  const hiddenCount = projectCount - featuredProjects.length;
 
   return (
     <section
@@ -52,14 +51,17 @@ export function SelectedWork({ featuredProjects, projectCount }: {
           ))}
         </div>
 
-        {hiddenCount > 0 ? (
-          <div className="border-rule mt-6 border-t pt-10">
-            <ButtonLink href="/projects" variant="secondary">
-              {t.selectedWork.viewAll} ({projectCount})
-              <ArrowRight />
-            </ButtonLink>
-          </div>
-        ) : null}
+        {/* Selalu tampil. Sebelumnya tombol ini disembunyikan ketika tidak ada
+            project tersembunyi — karena keempat project ditandai `featured`,
+            syarat itu tidak pernah terpenuhi dan tombolnya tidak pernah muncul
+            sama sekali. Halaman arsip tetap berguna meski jumlahnya sama,
+            karena di sana ada filter kategori. */}
+        <div className="border-rule mt-6 border-t pt-10">
+          <ButtonLink href="/projects" variant="secondary">
+            {t.selectedWork.viewAll} ({projectCount})
+            <ArrowRight />
+          </ButtonLink>
+        </div>
       </Container>
     </section>
   );

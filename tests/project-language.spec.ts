@@ -45,7 +45,9 @@ test("switches case study copy, labels and preview together and keeps the locale
   await expect(
     page.getByText(/Banyak rumah tangga dan mahasiswa membuang/),
   ).toBeVisible();
-  await expect(page.getByText("Belum Dirilis", { exact: true }).first()).toBeVisible();
+  await expect(
+    page.getByText("Belum Ditayangkan", { exact: true }).first(),
+  ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Buka Pratinjau Interaktif" }),
   ).toBeVisible();
@@ -74,7 +76,7 @@ test("applies the selected language across the archive and other project case st
   await page.goto("/projects");
   await page.getByRole("button", { name: toIndonesian }).click();
   await expect(page.getByRole("heading", { name: "Semua Proyek" })).toBeVisible();
-  await expect(page.getByText(/Platform pemesanan kopi daring/)).toBeVisible();
+  await expect(page.getByText(/Platform manajemen kedai kopi/)).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Studi Kasus", exact: true }),
   ).toHaveCount(4);
@@ -84,7 +86,9 @@ test("applies the selected language across the archive and other project case st
     .click();
   await expect(page).toHaveURL(/\/projects\/ngopi-go$/);
   await expect(page.getByRole("heading", { name: "Konteks" })).toBeVisible();
-  await expect(page.getByText(/Antrean panjang di kedai kopi/)).toBeVisible();
+  await expect(
+    page.getByText(/Banyak kedai kopi skala kecil hingga menengah/),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Semua Proyek" }).click();
   for (const [slug, title] of [
     ["cek-api", "Cek API — Pemantau Kunci API"],
@@ -101,6 +105,6 @@ test("applies the selected language across the archive and other project case st
   await page.getByRole("button", { name: toEnglish }).click();
   await expect(page.getByRole("heading", { name: "All Projects" })).toBeVisible();
   await expect(
-    page.getByText(/Intuitive online coffee ordering platform/),
+    page.getByText(/full-stack coffee shop management platform/),
   ).toBeVisible();
 });

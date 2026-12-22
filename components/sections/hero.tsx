@@ -25,9 +25,24 @@ export function Hero() {
               id="hero-heading"
               className="mt-8 text-[clamp(2.75rem,9vw,6.5rem)] leading-[0.98]"
             >
-              <span className="inline-flex items-center gap-2.5 sm:gap-3">
-                <span>{site.name}</span>
-                <VerifiedBadge label={t.ui.verifiedProfile} className="h-[0.65em] w-[0.65em] shrink-0 inline-block align-middle" />
+              {/* Nama lengkap, bukan `site.name` yang disingkat. <h1> adalah
+                  sinyal on-page terkuat: selama isinya hanya "Abni Basit",
+                  kueri "Abni Basit Munawar" lebih cocok ke judul PDF CV
+                  ("CV Abni Basit Munawar") daripada ke halaman ini.
+
+                  Badge sengaja mengalir inline tepat setelah teks, bukan
+                  sebagai anak `inline-flex`. Dengan flex, nama yang membungkus
+                  dua baris diperlakukan sebagai satu blok dan badge terlempar
+                  ke kanan blok itu lalu dipusatkan vertikal — jauh dari kata
+                  terakhir. Tidak ada spasi di JSX antara nama dan badge, jadi
+                  tidak ada titik putus baris: badge selalu menempel pada kata
+                  terakhir dan tidak pernah tertinggal sendirian di baris baru. */}
+              <span>
+                {site.fullName}
+                <VerifiedBadge
+                  label={t.ui.verifiedProfile}
+                  className="ml-2.5 inline-block h-[0.58em] w-[0.58em] align-middle sm:ml-3"
+                />
               </span>
               <span className="text-ink-soft block">
                 <span aria-hidden="true">— </span>
@@ -42,7 +57,11 @@ export function Hero() {
             {/* CTA */}
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Magnetic>
-                <ButtonLink href="#work" variant="primary">
+                {/* "/#work", bukan "#work". Anchor tanpa "/" di depan
+                    diselesaikan relatif terhadap URL yang sedang dibuka, jadi
+                    nilainya ikut berubah kalau URL-nya sudah punya hash atau
+                    query. Semua anchor lain di situs ini sudah memakai "/". */}
+                <ButtonLink href="/#work" variant="primary">
                   {t.hero.viewWork}
                   <ArrowDown />
                 </ButtonLink>

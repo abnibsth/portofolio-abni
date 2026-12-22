@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ProjectArchive } from "@/components/projects/project-archive";
-import { projects, toProjectCardData } from "@/data/projects";
+import { orderedProjects, toProjectCardData } from "@/data/projects";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
@@ -12,5 +12,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function ProjectsPage() {
-  return <ProjectArchive projects={projects.map(toProjectCardData)} />;
+  // `orderedProjects`, bukan `projects` mentah, supaya urutannya mengikuti
+  // field `order` dan konsisten dengan homepage.
+  return <ProjectArchive projects={orderedProjects.map(toProjectCardData)} />;
 }

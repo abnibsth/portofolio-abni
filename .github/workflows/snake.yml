@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# Menghasilkan animasi "ular memakan grafik kontribusi" dari data GitHub asli.
+#
+# Berbeda dengan overlay dekoratif yang dipakai sebelumnya, ular ini benar-benar
+# melahap sel kontribusi yang sesungguhnya — sel yang dilewatinya ikut kosong.
+#
+# Hasilnya didorong ke branch `output` sebagai satu-satunya isi branch itu.
+# Situs mengambilnya saat build/revalidate lewat lib fetch di
+# components/github/github-activity.tsx.
+#
+# Branch `output` hanya berisi artefak hasil generate. Riwayatnya sengaja
+# ditimpa setiap kali (force push dari repo git baru) supaya ukuran repo tidak
+# membengkak oleh ratusan versi SVG.
+# ---------------------------------------------------------------------------
+name: Generate GitHub snake
+
+on:
+  schedule:
+    # Sekali sehari. Menit/jam ganjil supaya tidak menumpuk di jam sibuk
+    # penjadwal GitHub Actions (cron di menit 0 sering tertunda).
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snake
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      # Varian `svg-only` berjalan di Node, bukan Docker — jauh lebih cepat
+      # karena tidak perlu menarik image. Versi dipaku persis, bukan tag
+      # bergerak seperti @v3, supaya hasilnya tidak berubah diam-diam.
+      - name: Generate the snake animation
+        uses: Platane/snk/svg-only@v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          # Satu berkas saja. Warnanya di-override lewat CSS variable
+          # (--cs, --ce, --c0..--c4) di app/globals.css, jadi satu SVG ini
+          # melayani tema terang dan gelap sekaligus.
+          outputs: dist/github-snake.svg?palette=github-light
+
+      - name: Publish to the output branch
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "chore(snake): regenerate contribution animation"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

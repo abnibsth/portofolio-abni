@@ -11,6 +11,9 @@ import { useLanguage } from "@/components/language-provider";
 import { projectLabels } from "@/data/project-labels";
 import type { ProjectCardData } from "@/types";
 
+/** Maksimal tag teknologi per kartu; sisanya diringkas jadi "+N". */
+const STACK_TAG_LIMIT = 4;
+
 /**
  * Kartu project ringkas 2 kolom (PRD 10.2).
  *
@@ -67,9 +70,16 @@ export function ProjectCard({
               {copy.role}
             </p>
           </div>
-          <span className="inline-flex items-center rounded-full border border-rule-strong px-2.5 py-0.5 font-mono text-[0.6875rem] text-ink-soft uppercase tracking-wider shrink-0">
-            {t.statusValues[project.status]}
-          </span>
+          {/* Badge hanya untuk project yang benar-benar tayang. Menandai
+              project dengan "NOT DEPLOYED" tidak menambah informasi berguna —
+              hanya menarik perhatian ke hal yang tidak ada, dan setiap kartu
+              jadi punya label sehingga yang Live kehilangan keistimewaannya. */}
+          {project.status === "Live" ? (
+            <span className="border-ink bg-ink text-paper inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-wider uppercase">
+              <span aria-hidden="true" className="bg-paper h-1.5 w-1.5 rounded-full" />
+              {t.statusValues.Live}
+            </span>
+          ) : null}
         </div>
 
         {/* Summary */}
@@ -77,9 +87,17 @@ export function ProjectCard({
           {copy.summary}
         </p>
 
-        {/* Tech Stack Icons */}
+        {/* Tech Stack Icons — dibatasi 4 supaya tinggi kartu seragam.
+            Sisanya diringkas jadi "+N" yang tetap menyebut nama lengkapnya
+            lewat tooltip dan teks screen reader. */}
         <div className="mt-4">
-          <TagList items={project.stack} label={t.technologyStack} />
+          <TagList
+            items={project.stack}
+            label={t.technologyStack}
+            max={STACK_TAG_LIMIT}
+            overflowLabel={t.moreTags}
+            overflowTitle={t.moreTagsLabel}
+          />
         </div>
       </div>
 

@@ -19,6 +19,21 @@ export function About() {
     currentPage * EVENTS_PER_PAGE
   );
 
+  /**
+   * Halaman terakhir berisi lebih sedikit kartu, jadi grid menyusut dan
+   * section ikut terdorong ke luar layar — pengunjung menekan tombol lalu
+   * ditinggal menatap ruang kosong. Menjangkarkan kembali ke awal section
+   * membuat kartu barunya selalu terlihat (dan ikut beranimasi masuk).
+   *
+   * `behavior` sengaja dibiarkan default ("auto") supaya mengikuti
+   * `scroll-behavior` dari CSS — yang sudah dimatikan untuk pengunjung dengan
+   * preferensi gerakan minimal.
+   */
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
+    document.getElementById("events")?.scrollIntoView({ block: "start" });
+  };
+
   const paragraphs = [t.about.p1, t.about.p2, t.about.p3];
   const highlights = [
     t.about.highlights.h1,
@@ -74,36 +89,41 @@ export function About() {
         title={t.about.eventsHeading}
         intro={t.about.eventsIntro}
       >
-        <div key={currentPage} className="event-page-transition grid grid-cols-1 sm:grid-cols-2 gap-8">
+        {/* `key={currentPage}` memasang ulang grid saat ganti halaman, jadi
+            kartunya ikut dianimasikan lagi satu per satu — menggantikan
+            transisi lama yang menggeser seluruh blok sekaligus. */}
+        <div key={currentPage} className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           {displayedEvents.map((event) => (
-            <SpotlightCard key={event.title}>
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-5">
-                  <span className="rounded-full bg-surface px-3 py-1 font-mono text-[0.6875rem] font-medium uppercase tracking-wider text-ink border border-rule">
-                    {lang === "id" ? event.id.category : event.category}
-                  </span>
-                  <span className="text-ink-faint font-mono text-xs">
-                    {event.location}
-                  </span>
+            <div key={event.title} className="reveal reveal-deck h-full">
+              <SpotlightCard className="h-full">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-5">
+                    <span className="rounded-full bg-surface px-3 py-1 font-mono text-[0.6875rem] font-medium uppercase tracking-wider text-ink border border-rule">
+                      {lang === "id" ? event.id.category : event.category}
+                    </span>
+                    <span className="text-ink-faint font-mono text-xs">
+                      {event.location}
+                    </span>
+                  </div>
+
+                  <div className="mb-6">
+                    <StackedPhotoDeck
+                      images={event.images}
+                      alt={event.title}
+                      className="aspect-[4/3] w-full"
+                    />
+                  </div>
+
+                  <h4 className="font-sans font-bold text-xl text-ink group-hover:text-ink-soft transition-colors leading-snug">
+                    {event.title}
+                  </h4>
                 </div>
 
-                <div className="mb-6">
-                  <StackedPhotoDeck
-                    images={event.images}
-                    alt={event.title}
-                    className="aspect-[4/3] w-full"
-                  />
-                </div>
-
-                <h4 className="font-sans font-bold text-xl text-ink group-hover:text-ink-soft transition-colors leading-snug">
-                  {event.title}
-                </h4>
-              </div>
-
-              <p className="text-ink-soft text-sm mt-3 leading-relaxed">
-                {lang === "id" ? event.id.caption : event.caption}
-              </p>
-            </SpotlightCard>
+                <p className="text-ink-soft text-sm mt-3 leading-relaxed">
+                  {lang === "id" ? event.id.caption : event.caption}
+                </p>
+              </SpotlightCard>
+            </div>
           ))}
         </div>
 
@@ -112,7 +132,7 @@ export function About() {
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
               <button
                 key={page}
-                onClick={() => setCurrentPage(page)}
+                onClick={() => goToPage(page)}
                 className={cn(
                   "h-9 w-9 rounded-xl font-mono text-xs font-medium transition-all duration-200 border cursor-pointer",
                   currentPage === page
@@ -126,7 +146,7 @@ export function About() {
             ))}
 
             <button
-              onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+              onClick={() => goToPage(Math.min(currentPage + 1, totalPages))}
               disabled={currentPage === totalPages}
               className={cn(
                 "h-9 px-3.5 rounded-xl font-mono text-xs font-medium transition-all duration-200 border flex items-center gap-1",

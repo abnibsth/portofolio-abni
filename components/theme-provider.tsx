@@ -12,51 +12,82 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+/** Samakan dengan THEME_COLORS di app/layout.tsx dan token di globals.css. */
+const THEME_COLORS = { light: "#faf9f6", dark: "#0b0b0b" } as const;
+
+function prefersDark(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  );
+}
+
+/**
+ * Catatan: tidak ada prop `attribute`. Provider ini selalu memasang kelas
+ * `.dark` sekaligus atribut `data-theme` — keduanya dipakai globals.css —
+ * jadi prop itu dulu hanya janji yang tidak pernah ditepati.
+ */
 export function ThemeProvider({
   children,
   defaultTheme = "light",
-  attribute = "class",
 }: {
   children: React.ReactNode;
   defaultTheme?: Theme;
-  attribute?: string;
 }) {
-  const [theme, setThemeState] = useState<Theme>(defaultTheme);
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem("theme") as Theme | null;
-    if (saved) {
-      setThemeState(saved);
+  /**
+   * Dibaca lewat lazy initializer, bukan useEffect, supaya render pertama di
+   * klien sudah memakai tema tersimpan. Kalau dibaca di useEffect, ikon
+   * matahari/bulan sempat salah satu frame setelah hidrasi.
+   */
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window === "undefined") return defaultTheme;
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark" || saved === "system") return saved;
+    } catch {
+      // Mode privat / storage diblokir — pakai default.
     }
-  }, []);
+    return defaultTheme;
+  });
+
+  /**
+   * Preferensi OS disimpan terpisah supaya perubahannya memicu render ulang.
+   * Kalau hanya dihitung ulang dari `theme`, menyetel state ke nilai yang sama
+   * ("system") akan diabaikan React dan tampilan tidak pernah ikut berubah.
+   */
+  const [systemDark, setSystemDark] = useState(prefersDark);
+
+  const resolvedTheme: "light" | "dark" =
+    theme === "system" ? (systemDark ? "dark" : "light") : theme;
 
   useEffect(() => {
-    if (!mounted) return;
-
     const root = document.documentElement;
-    let isDark = false;
+    const isDark = resolvedTheme === "dark";
 
-    if (theme === "system") {
-      isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    } else {
-      isDark = theme === "dark";
+    root.classList.toggle("dark", isDark);
+    root.setAttribute("data-theme", isDark ? "dark" : "light");
+
+    // Warnai UI browser (address bar di mobile) agar tidak lagi terkunci terang.
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", isDark ? THEME_COLORS.dark : THEME_COLORS.light);
+
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Pilihan tetap berlaku untuk sesi ini.
     }
+  }, [theme, resolvedTheme]);
 
-    setResolvedTheme(isDark ? "dark" : "light");
-
-    if (isDark) {
-      root.classList.add("dark");
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.classList.remove("dark");
-      root.setAttribute("data-theme", "light");
-    }
-
-    localStorage.setItem("theme", theme);
-  }, [theme, mounted]);
+  /** Ikuti perubahan preferensi OS selama mode "system" dipilih. */
+  useEffect(() => {
+    // Nilai awalnya sudah dibaca lewat lazy initializer useState di atas,
+    // jadi di sini cukup berlangganan perubahannya saja.
+    const query = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = (event: MediaQueryListEvent) => setSystemDark(event.matches);
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);

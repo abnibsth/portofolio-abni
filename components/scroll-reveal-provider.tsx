@@ -11,6 +11,24 @@ import { useEffect } from "react";
  */
 export function ScrollRevealProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    /** Elemen yang sudah pernah didaftarkan, agar tidak diamati dua kali. */
+    const registered = new WeakSet<Element>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          // Unobserve jika sudah muncul agar performa tetap ringan
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -40px 0px",
+      },
+    );
+
     // 1. Inisialisasi indeks stagger per parent container
     const setupStaggerIndexes = () => {
       const parentContainers = document.querySelectorAll(".grid, .flex, dl, ul, section");
@@ -22,38 +40,46 @@ export function ScrollRevealProvider({ children }: { children: React.ReactNode }
       });
 
       // Berikan fallback index 0 untuk reveal mandiri
-      document.querySelectorAll(".reveal").forEach((el, index) => {
+      document.querySelectorAll(".reveal").forEach((el) => {
         if (!(el as HTMLElement).style.getPropertyValue("--stagger-index")) {
           (el as HTMLElement).style.setProperty("--stagger-index", "0");
         }
       });
     };
 
-    setupStaggerIndexes();
+    const scan = () => {
+      setupStaggerIndexes();
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => {
+        if (registered.has(el)) return;
+        registered.add(el);
+        observer.observe(el);
+      });
+    };
 
-    // 2. Setup IntersectionObserver
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            // Unobserve jika sudah muncul agar performa tetap ringan
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.15,
-        rootMargin: "0px 0px -40px 0px",
-      }
-    );
+    scan();
 
-    const elements = document.querySelectorAll(".reveal");
-    elements.forEach((el) => observer.observe(el));
+    /**
+     * 2. Elemen `.reveal` yang baru muncul SETELAH mount — misalnya kartu event
+     * saat pindah halaman — tidak akan pernah teramati kalau DOM hanya dipindai
+     * sekali. Karena `.reveal` dimulai dari `opacity: 0`, elemen semacam itu
+     * akan tak terlihat selamanya. MutationObserver menutup celah tersebut.
+     *
+     * Hanya `childList` yang diamati, bukan `attributes`, supaya penulisan gaya
+     * per-frame (mis. kursor kustom) tidak memicu pemindaian ulang. Pemindaian
+     * juga ditunda ke frame berikutnya agar satu rentetan perubahan DOM cukup
+     * diproses sekali.
+     */
+    let frame = 0;
+    const domWatcher = new MutationObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(scan);
+    });
+    domWatcher.observe(document.body, { childList: true, subtree: true });
 
-    // Cleanup saat unmount
     return () => {
-      elements.forEach((el) => observer.unobserve(el));
+      cancelAnimationFrame(frame);
+      domWatcher.disconnect();
+      observer.disconnect();
     };
   }, []);
 

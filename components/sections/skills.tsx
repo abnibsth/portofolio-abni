@@ -1,5 +1,7 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 import { useLanguage } from "@/components/language-provider";
 import { Marquee } from "@/components/ui/marquee";
 import { Section } from "@/components/ui/section";
@@ -28,19 +30,25 @@ export function Skills() {
       intro={t.skills.intro}
     >
       <div className="border-rule mb-12 space-y-3 border-y py-6">
-        <Marquee
-          items={skillGroups.flatMap((g) =>
-            g.items.filter((s) => s.core).map((s) => s.name),
-          )}
-          duration={36}
-        />
-        <Marquee
-          items={skillGroups.flatMap((g) =>
-            g.items.filter((s) => !s.core).map((s) => s.name),
-          )}
-          reverse
-          duration={44}
-        />
+        {/* Arah masuk tiap pita disamakan dengan arah jalannya, jadi terlihat
+            seperti meluncur masuk lalu langsung terus berjalan. */}
+        <div className="reveal reveal-slide-left">
+          <Marquee
+            items={skillGroups.flatMap((g) =>
+              g.items.filter((s) => s.core).map((s) => s.name),
+            )}
+            duration={36}
+          />
+        </div>
+        <div className="reveal reveal-slide-right">
+          <Marquee
+            items={skillGroups.flatMap((g) =>
+              g.items.filter((s) => !s.core).map((s) => s.name),
+            )}
+            reverse
+            duration={44}
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2">
@@ -52,8 +60,14 @@ export function Skills() {
             </p>
 
             <ul className="mt-5 flex flex-wrap gap-2">
-              {group.items.map((skill) => (
-                <li key={skill.name}>
+              {group.items.map((skill, index) => (
+                <li
+                  key={skill.name}
+                  className="skill-chip"
+                  // Urutan munculnya pil di dalam grup. Dibaca oleh .skill-chip
+                  // di globals.css dan dijumlahkan dengan tundaan grupnya.
+                  style={{ "--chip-index": index } as CSSProperties}
+                >
                   <Tag emphasis={skill.core}>
                     {skill.name}
                     {skill.core ? (

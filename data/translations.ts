@@ -93,6 +93,8 @@ export interface TranslationSchema {
     label: string;
     heading: string;
     intro: string;
+    /** Label untuk daftar produk yang tayang dari sebuah peran. */
+    shipped: string;
     items: Array<{
       role: string;
       kind: string;
@@ -233,10 +235,23 @@ export const translations: Record<Language, TranslationSchema> = {
       label: "Experience",
       heading: "Work & Engineering History",
       intro: "Ordered chronologically. Demonstrating measurable impact, production delivery, and technical growth.",
+      shipped: "Live work",
       items: [
         {
+          role: "Full Stack Developer Intern",
+          kind: "Internship",
+          period: "Aug 2026 — Feb 2027",
+          summary:
+            "Contributed to the development and optimization of web-based enterprise ecosystems and digital career platforms under IndoKerja.id (PT Bintang Pitu Global).",
+          achievements: [
+            "Developed and maintained responsive web applications and company platform interfaces, covering B2B SaaS modules (Enterprise ERP, HRIS, Smart CRM, and Omni-channel POS).",
+            "Built and integrated RESTful APIs, database schemas, and front-end components using modern web technologies (React, Next.js, TypeScript, Tailwind CSS, and PostgreSQL).",
+            "Collaborated closely with the engineering team to translate operational business requirements into clean, scalable, and user-friendly web solutions.",
+          ],
+        },
+        {
           role: "IT Instructor",
-          kind: "Contract",
+          kind: "Internship",
           period: "Oct 2025 — Jan 2026",
           summary: "Taught core computer science concepts and web development to vocational high school students for a full semester—from algorithm fundamentals to building end-to-end applications.",
           achievements: [
@@ -246,8 +261,8 @@ export const translations: Record<Language, TranslationSchema> = {
           ],
         },
         {
-          role: "Web Developer",
-          kind: "Contract",
+          role: "Junior Web Developer",
+          kind: "Full-time",
           period: "Jul — Oct 2025",
           summary: "Developed a production HR attendance and employee management system from scratch, transforming manual administrative processes into an automated, centralized digital platform.",
           achievements: [
@@ -392,10 +407,23 @@ export const translations: Record<Language, TranslationSchema> = {
       label: "Pengalaman",
       heading: "Riwayat Kerja & Rekayasa",
       intro: "Diurutkan dari yang terbaru. Menunjukkan dampak terukur, pengiriman sistem produksi, dan pertumbuhan teknis.",
+      shipped: "Hasil yang tayang",
       items: [
         {
+          role: "Full Stack Developer Intern",
+          kind: "Magang",
+          period: "Agu 2026 — Feb 2027",
+          summary:
+            "Terlibat dalam pengembangan dan optimasi ekosistem enterprise berbasis web serta platform karier digital di bawah IndoKerja.id (PT Bintang Pitu Global).",
+          achievements: [
+            "Membangun dan merawat aplikasi web responsif beserta antarmuka platform perusahaan, mencakup modul B2B SaaS (Enterprise ERP, HRIS, Smart CRM, dan Omni-channel POS).",
+            "Membangun dan mengintegrasikan RESTful API, skema basis data, serta komponen front-end dengan teknologi web modern (React, Next.js, TypeScript, Tailwind CSS, dan PostgreSQL).",
+            "Bekerja erat dengan tim engineering untuk menerjemahkan kebutuhan operasional bisnis menjadi solusi web yang rapi, skalabel, dan mudah dipakai.",
+          ],
+        },
+        {
           role: "IT Instructor",
-          kind: "Kontrak",
+          kind: "Magang",
           period: "Okt 2025 — Jan 2026",
           summary: "Mengajar dasar ilmu komputer dan pengembangan aplikasi web kepada siswa SMK selama satu semester penuh—dari teori algoritma hingga praktik membangun aplikasi utuh.",
           achievements: [
@@ -405,8 +433,8 @@ export const translations: Record<Language, TranslationSchema> = {
           ],
         },
         {
-          role: "Web Developer",
-          kind: "Kontrak",
+          role: "Junior Web Developer",
+          kind: "Purnawaktu",
           period: "Jul — Okt 2025",
           summary: "Mengembangkan sistem absensi HR dan manajemen data karyawan dari nol, mentransformasi proses administratif manual menjadi platform digital terpusat dan otomatis.",
           achievements: [

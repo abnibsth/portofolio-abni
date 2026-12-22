@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/**
+ * Sambungkan varian `dark:` milik Tailwind ke kelas `.dark` pada <html>.
+ * Tanpa ini, Tailwind 4 menerjemahkan `dark:` menjadi
+ * `@media (prefers-color-scheme: dark)` — yakni preferensi sistem operasi,
+ * bukan tema yang dipilih pengunjung lewat tombol di header. Akibatnya utilitas
+ * seperti `dark:text-[#60A5FA]` menyala di waktu yang salah.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ---------------------------------------------------------------------------
    DESIGN TOKENS
    Arah visual: editorial monokrom. Tidak ada accent berwarna — kontras dibangun
@@ -7,6 +16,10 @@
    sebagai "accent". Semua pasangan warna di bawah lolos WCAG AA.
    --------------------------------------------------------------------------- */
 :root {
+  /* Memberi tahu browser mode mana yang sedang aktif, sehingga kontrol form,
+     scrollbar, dan date picker bawaan ikut menyesuaikan. */
+  color-scheme: light;
+
   --color-paper: #faf9f6;
   --color-surface: #f0efea;
   --color-ink: #0b0b0b;
@@ -18,6 +31,8 @@
 
 :root.dark,
 html[data-theme="dark"] {
+  color-scheme: dark;
+
   --color-paper: #0b0b0b;
   --color-surface: #181818;
   --color-ink: #faf9f6;
@@ -41,6 +56,15 @@ html[data-theme="dark"] {
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* ---------------------------------------------------------------------------
+   GRAFIK KONTRIBUSI GITHUB
+
+   Dua sumber dipakai: animasi ular Platane/snk (utama) dan ghchart (cadangan).
+   Keduanya diwarnai di sini supaya ikut berganti bersama tema — sebelumnya sel
+   hari kosong terkunci #EEEEEE dan berubah jadi dinding putih di tema gelap.
+   --------------------------------------------------------------------------- */
+
+/* Sel kosong pada grafik cadangan ghchart. */
 .contrib-0 {
   fill: #ebedf0;
 }
@@ -49,12 +73,48 @@ html[data-theme="dark"] {
   fill: #161b22;
 }
 
-.contrib-text {
-  fill: #57606a;
+/**
+ * Palet animasi ular. SVG dari snk mendeklarasikan variabel ini di `:root`
+ * miliknya sendiri; begitu di-inline, `:root` itu menjadi <html>, sehingga
+ * nilainya bisa ditimpa dari sini.
+ *
+ * Selektor `:root:not(.dark)` dan `:root.dark` sengaja dipakai (dua kelas,
+ * bukan satu) agar spesifisitasnya mengalahkan `:root` bawaan SVG — tanpa itu
+ * blok <style> di dalam SVG yang menang karena posisinya lebih belakang.
+ *
+ *   --cs        ular        --ce  sel kosong
+ *   --cb        garis sel   --c0..--c4  level kontribusi
+ */
+:root:not(.dark) {
+  --cs: #0b0b0b;
+  --cb: #1b1f230a;
+  --ce: #ebedf0;
+  --c0: #ebedf0;
+  --c1: #9be9a8;
+  --c2: #40c463;
+  --c3: #30a14e;
+  --c4: #216e39;
 }
 
-.dark .contrib-text {
-  fill: #8b949e;
+:root.dark {
+  /* Ularnya memakai warna tinta situs, bukan hijau — jadi ia terbaca sebagai
+     elemen milik halaman ini, sementara kontribusinya tetap hijau khas GitHub
+     yang langsung dikenali. */
+  --cs: #faf9f6;
+  --cb: #ffffff0a;
+  --ce: #161b22;
+  --c0: #161b22;
+  --c1: #0e4429;
+  --c2: #006d32;
+  --c3: #26a641;
+  --c4: #39d353;
+}
+
+/* Hormati preferensi gerakan minimal: tampilkan grafiknya, hentikan ularnya. */
+@media (prefers-reduced-motion: reduce) {
+  .github-snake :is(svg, svg *) {
+    animation: none !important;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -191,165 +251,103 @@ html[data-theme="dark"] {
 }
 
 /* ---------------------------------------------------------------------------
-   EVENT PAGINATION TRANSITION (Fade + Slide Halus Saat Ganti Halaman)
+   DECK REVEAL — varian untuk kartu event berisi tumpukan foto.
+   Kartunya "dijatuhkan" ke tempatnya: naik dari bawah sambil meluruskan
+   kemiringan, dengan sedikit pantulan di akhir. Arah miring berselang-seling
+   kiri/kanan supaya terasa seperti foto yang dibagikan satu per satu, bukan
+   satu blok yang bergeser bersamaan.
+
+   Dipasang pada elemen PEMBUNGKUS, bukan pada kartunya langsung — kalau
+   ditaruh di kartu, properti `transition` di sini menimpa `transition-all`
+   milik efek hover kartu sehingga border dan bayangannya berubah mendadak.
+
+   Dipakai bersama `.reveal`, jadi aturan reduced-motion di atas (yang memakai
+   !important) tetap mematikan animasi ini juga.
    --------------------------------------------------------------------------- */
-@keyframes event-page-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.reveal-deck {
+  transform: translateY(48px) scale(0.94) rotate(-3deg);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    /* Overshoot ringan di ujung kurva — ini yang memberi kesan "mendarat". */
+    transform 0.9s cubic-bezier(0.34, 1.28, 0.44, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 130ms);
 }
 
-.event-page-transition {
-  animation: event-page-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+/* Kartu genap dimiringkan ke arah berlawanan. */
+.reveal-deck:nth-child(even) {
+  transform: translateY(48px) scale(0.94) rotate(3deg);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .event-page-transition {
-    animation: none;
-  }
+.reveal-deck.is-visible,
+.reveal-deck.is-visible:nth-child(even) {
+  transform: translateY(0) scale(1) rotate(0deg);
 }
 
 /* ---------------------------------------------------------------------------
-   GITHUB ARCADE — Decorative mini-game overlay on GitHub contribution heatmap.
+   SLIDE REVEAL — untuk pita marquee. Dua baris masuk dari arah berlawanan,
+   searah dengan arah jalannya masing-masing, jadi terasa seperti pita yang
+   meluncur masuk lalu terus berjalan.
+
+   Transform dipasang di WADAH LUAR marquee, bukan di `.marquee-track`. Track
+   sudah memakai `transform` untuk animasi berjalannya; menimpanya di sini akan
+   menghentikan pita itu sendiri.
+
+   `transition-delay` sengaja dinolkan — pita tidak ikut antrean stagger grid.
    --------------------------------------------------------------------------- */
-.github-arcade {
-  position: relative;
+.reveal-slide-left,
+.reveal-slide-right {
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0ms;
 }
 
-.github-arcade__overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  overflow: hidden;
+.reveal-slide-left {
+  transform: translateX(-56px);
 }
 
-/* Head Uler (Mata di depan, memimpin di paling depan) */
-.github-arcade__snake-head {
-  position: absolute;
-  width: clamp(14px, 1.6vw, 18px);
-  aspect-ratio: 1;
-  background-color: var(--color-ink, #0b0b0b);
-  border-radius: 50%;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  top: 24%;
-  left: 12%;
-  transform-origin: center center;
-  z-index: 10;
-  animation: snake-path 14s linear infinite;
-  animation-delay: -1.2s;
+.reveal-slide-right {
+  transform: translateX(56px);
 }
 
-.github-arcade__snake-eyes {
-  position: absolute;
-  top: 50%;
-  right: 2px;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+.reveal-slide-left.is-visible,
+.reveal-slide-right.is-visible {
+  transform: translateX(0);
 }
 
-.github-arcade__snake-eye {
-  width: 3px;
-  height: 3px;
-  background-color: var(--color-paper, #ffffff);
-  border-radius: 50%;
+/* ---------------------------------------------------------------------------
+   SKILL CHIP — pil skill muncul satu per satu di dalam grupnya.
+   Inilah "muncul 1 per 1" yang sebenarnya: grup fade-up lebih dulu, lalu
+   pil-pilnya menyusul berurutan.
+
+   `--stagger-index` tidak ditulis ulang di sini — nilainya diwarisi dari
+   elemen `.reveal` induk (custom property ikut mengalir ke anak), sehingga
+   grup yang muncul belakangan otomatis menunda pil-pilnya juga.
+   --------------------------------------------------------------------------- */
+.skill-chip {
+  opacity: 0;
+  transform: translateY(12px) scale(0.88);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.5s cubic-bezier(0.34, 1.35, 0.44, 1);
 }
 
-/* Body Uler (Di belakang Kepala) */
-.github-arcade__snake-body {
-  position: absolute;
-  width: clamp(12px, 1.4vw, 16px);
-  aspect-ratio: 1;
-  background-color: var(--color-ink, #0b0b0b);
-  border-radius: 50%;
-  top: 24%;
-  left: 12%;
-  transform-origin: center center;
-  animation: snake-path 14s linear infinite;
+.reveal.is-visible .skill-chip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: calc(
+    var(--stagger-index, 0) * 100ms + var(--chip-index, 0) * 40ms + 120ms
+  );
 }
 
-.github-arcade__snake-body--1 { animation-delay: -1.0s; z-index: 9; opacity: 0.95; }
-.github-arcade__snake-body--2 { animation-delay: -0.8s; z-index: 8; opacity: 0.90; }
-.github-arcade__snake-body--3 { animation-delay: -0.6s; z-index: 7; opacity: 0.85; }
-.github-arcade__snake-body--4 { animation-delay: -0.4s; z-index: 6; opacity: 0.80; }
-.github-arcade__snake-body--5 { animation-delay: -0.2s; z-index: 5; opacity: 0.75; }
-.github-arcade__snake-body--6 { animation-delay: 0s;    z-index: 4; opacity: 0.65; transform: scale(0.85); }
-
-/* Makanan Uler (Monokrom Hitam Putih) */
-.github-arcade__snake-food {
-  position: absolute;
-  width: clamp(9px, 1.1vw, 13px);
-  aspect-ratio: 1;
-  background-color: var(--color-ink, #0b0b0b);
-  border: 1.5px solid var(--color-paper, #ffffff);
-  border-radius: 50%;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-  z-index: 3;
-  transform-origin: center center;
-}
-
-.github-arcade__snake-food--1 { top: 24%; left: 32%; animation: food-eat-1 14s linear infinite; }
-.github-arcade__snake-food--2 { top: 42%; left: 54%; animation: food-eat-2 14s linear infinite; }
-.github-arcade__snake-food--3 { top: 24%; left: 76%; animation: food-eat-3 14s linear infinite; }
-.github-arcade__snake-food--4 { top: 78%; left: 12%; animation: food-eat-4 14s linear infinite; }
-
-@keyframes snake-path {
-  0%, 1% { top: 24%; left: 12%; transform: rotate(0deg); }
-  15% { top: 24%; left: 32%; transform: rotate(0deg); }
-  16% { top: 24%; left: 32%; transform: rotate(90deg); }
-  24% { top: 42%; left: 32%; transform: rotate(90deg); }
-  25% { top: 42%; left: 32%; transform: rotate(0deg); }
-  39% { top: 42%; left: 54%; transform: rotate(0deg); }
-  40% { top: 42%; left: 54%; transform: rotate(-90deg); }
-  48% { top: 24%; left: 54%; transform: rotate(-90deg); }
-  49% { top: 24%; left: 54%; transform: rotate(0deg); }
-  63% { top: 24%; left: 76%; transform: rotate(0deg); }
-  64% { top: 24%; left: 76%; transform: rotate(90deg); }
-  78% { top: 78%; left: 76%; transform: rotate(90deg); }
-  79% { top: 78%; left: 76%; transform: rotate(180deg); }
-  93% { top: 78%; left: 12%; transform: rotate(180deg); }
-  94% { top: 78%; left: 12%; transform: rotate(-90deg); }
-  99% { top: 24%; left: 12%; transform: rotate(-90deg); }
-  100% { top: 24%; left: 12%; transform: rotate(0deg); }
-}
-
-@keyframes food-eat-1 {
-  0%, 12% { opacity: 1; transform: scale(1); }
-  15%, 97% { opacity: 0; transform: scale(0); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes food-eat-2 {
-  0%, 36% { opacity: 1; transform: scale(1); }
-  39%, 97% { opacity: 0; transform: scale(0); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes food-eat-3 {
-  0%, 60% { opacity: 1; transform: scale(1); }
-  63%, 97% { opacity: 0; transform: scale(0); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes food-eat-4 {
-  0%, 90% { opacity: 1; transform: scale(1); }
-  93%, 98% { opacity: 0; transform: scale(0); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
+/* Aturan reduced-motion di atas hanya menyasar `.reveal` itu sendiri, bukan
+   keturunannya, jadi pil skill perlu dimatikan terpisah. */
 @media (prefers-reduced-motion: reduce) {
-  .github-arcade__snake-head,
-  .github-arcade__snake-body,
-  .github-arcade__snake-food {
-    animation: none;
-    display: none;
+  .skill-chip {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

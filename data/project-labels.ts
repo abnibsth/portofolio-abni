@@ -1,5 +1,19 @@
 import type { Language } from "@/data/translations";
-import type { ProjectStatus } from "@/types";
+import type { ProjectCategory, ProjectStatus } from "@/types";
+
+/** Teks tampilan untuk filter kategori di halaman arsip. */
+const projectCategory = {
+  en: {
+    fullstack: "Full-Stack App",
+    ai: "AI",
+    tool: "Developer Tool",
+  },
+  id: {
+    fullstack: "Aplikasi Full-Stack",
+    ai: "AI",
+    tool: "Alat Developer",
+  },
+} satisfies Record<Language, Record<ProjectCategory, string>>;
 
 const projectStatus = {
   en: {
@@ -58,6 +72,12 @@ export const projectLabels = {
     next: "Next Project",
     nextNav: "Next Project Navigation",
     statusValues: projectStatus.en,
+    categoryValues: projectCategory.en,
+    filterLabel: "Filter by category",
+    filterAll: "All",
+    noMatch: "No projects in this category yet.",
+    moreTags: (count: number) => `+${count}`,
+    moreTagsLabel: (count: number) => `${count} more technologies`,
     preview: {
       figma: "Interactive Prototype",
       launchFigma: "Launch Interactive Preview",
@@ -119,6 +139,12 @@ export const projectLabels = {
     next: "Proyek Berikutnya",
     nextNav: "Navigasi Proyek Berikutnya",
     statusValues: projectStatus.id,
+    categoryValues: projectCategory.id,
+    filterLabel: "Saring menurut kategori",
+    filterAll: "Semua",
+    noMatch: "Belum ada project di kategori ini.",
+    moreTags: (count: number) => `+${count}`,
+    moreTagsLabel: (count: number) => `${count} teknologi lainnya`,
     preview: {
       figma: "Prototipe Interaktif",
       launchFigma: "Buka Pratinjau Interaktif",

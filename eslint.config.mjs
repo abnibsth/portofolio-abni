@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Skrip Node sekali-jalan untuk membuat ikon situs — bukan bagian aplikasi.
+    ".icon-build/**",
   ]),
 ]);
 
