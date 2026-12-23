@@ -914,6 +914,155 @@ export const projects: Project[] = [
     ],
     gallery: [],
   },
+
+  /* --------------------------------------------------------------------------
+   * Produk yang dikerjakan selama magang di PT Bintang Pitu Global.
+   *
+   * Ketiganya produk perusahaan, bukan proyek pribadi — `role` menyebutkan itu
+   * secara eksplisit. Menyajikan kerja tim sebagai karya solo adalah hal
+   * pertama yang akan ketahuan saat wawancara teknis.
+   *
+   * `featured: false` supaya homepage tetap menampilkan empat project pilihan;
+   * ketiganya muncul di halaman arsip.
+   * ----------------------------------------------------------------------- */
+  {
+    slug: "karaja",
+    id: projectCopyId.karaja,
+    title: "Karaja — HR Management Platform",
+    summary:
+      "Production HR platform that brings employee records, attendance, leave, overtime, and payroll into one integrated system for Indonesian businesses.",
+    year: "2026",
+    type: "HR Management SaaS Platform",
+    role: "Full Stack Developer Intern · PT Bintang Pitu Global",
+    timeline: "Aug 2026 — Feb 2027",
+    status: "Live",
+    stack: ["Laravel", "PHP", "Inertia.js", "Tailwind CSS", "PostgreSQL"],
+    demoUrl: "https://karaja.icu/",
+    category: "fullstack",
+    featured: false,
+    order: 5,
+    cover: {
+      src: "/images/projects/karaja.png",
+      alt: "Karaja HR platform landing page showing the mobile attendance application",
+      altId: "Halaman utama platform HR Karaja yang menampilkan aplikasi absensi mobile",
+      width: 1600,
+      height: 900,
+    },
+    context: [
+      "Many Indonesian companies still spread HR work across separate tools: attendance in one app, leave requests over chat, and payroll in spreadsheets.",
+      "Karaja consolidates field attendance, shift and overtime management, payroll automation, and workforce analytics into a single platform.",
+    ],
+    problem: [
+      "When each HR function lives in its own tool, the same employee data is re-entered several times — which costs administrative hours and introduces errors that only surface at payroll time.",
+      "Without one shared source of data, management has no reliable basis for workforce decisions.",
+    ],
+    solution: [
+      "Built an integrated platform covering four areas: attendance and field operations, shift, leave and overtime management, payroll automation with compliance rules, and an executive HR data centre.",
+      "Designed the employee-facing interface around a mobile attendance flow with operating-hour and office-radius checks, so clock-ins are validated at the point of entry rather than corrected later.",
+    ],
+    contribution: [
+      "Worked within the engineering team on the platform's web interfaces and their integration with the Laravel backend through Inertia.js.",
+      "Implemented responsive page layouts and reusable interface components used across the HR modules.",
+    ],
+    technicalDecisions: [],
+    challenges: [],
+    results: [
+      "Live in production at karaja.icu as one of PT Bintang Pitu Global's PITUONE product line.",
+    ],
+    gallery: [],
+  },
+  {
+    slug: "indokerja",
+    id: projectCopyId.indokerja,
+    title: "IndoKerja — AI Career Platform",
+    summary:
+      "Career and recruitment ecosystem combining job listings, verified freelancers with project escrow, and an AI CV builder with career matching.",
+    year: "2026",
+    type: "Career & Recruitment Platform",
+    role: "Full Stack Developer Intern · PT Bintang Pitu Global",
+    timeline: "Aug 2026 — Feb 2027",
+    status: "Live",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "REST API", "PostgreSQL"],
+    demoUrl: "https://indokerja.id/",
+    category: "ai",
+    featured: false,
+    order: 6,
+    cover: {
+      src: "/images/projects/indokerja.png",
+      alt: "IndoKerja landing page showing job listings and the AI CV builder",
+      altId: "Halaman utama IndoKerja dengan daftar lowongan dan pembuat CV berbasis AI",
+      width: 1600,
+      height: 900,
+    },
+    context: [
+      "Job seekers in Indonesia typically juggle several disconnected services: one site for vacancies, another for freelance work, and a separate tool to write a CV that applicant tracking systems can actually read.",
+      "IndoKerja brings job listings, freelance projects, company directories, and AI-assisted CV preparation into one ecosystem.",
+    ],
+    problem: [
+      "Applications are rejected before a human reads them because CVs are not formatted for applicant tracking systems, and candidates get no feedback on why.",
+      "Freelance work carries payment risk on both sides when there is no neutral party holding the funds.",
+    ],
+    solution: [
+      "Built an AI CV builder that parses an existing PDF, refills it into an ATS-standard template, and scores how well it matches a given vacancy.",
+      "Implemented a verified freelancer directory with project escrow, so funds are held until agreed work is delivered, plus a dispute path when it is not.",
+    ],
+    contribution: [
+      "Worked within the engineering team on the Next.js front-end and its integration with the platform's REST API.",
+      "Built responsive interface components for the job listing, company directory, and freelancer discovery flows.",
+    ],
+    technicalDecisions: [],
+    challenges: [],
+    results: [
+      "Live in production at indokerja.id with active job listings from partner companies.",
+    ],
+    gallery: [],
+  },
+  {
+    slug: "bintang-pitu-global",
+    id: projectCopyId.bintangPituGlobal,
+    title: "PT Bintang Pitu Global — Corporate Site",
+    summary:
+      "Company website and product showcase for a business software vendor, presenting its ERP, HR, CRM, and POS product line to prospective clients.",
+    year: "2026",
+    type: "Corporate Website & Product Showcase",
+    role: "Full Stack Developer Intern · PT Bintang Pitu Global",
+    timeline: "Aug 2026 — Feb 2027",
+    status: "Live",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    demoUrl: "https://bintangpituglobal.com/",
+    category: "web",
+    featured: false,
+    order: 7,
+    cover: {
+      src: "/images/projects/bintangpitu.png",
+      alt: "PT Bintang Pitu Global corporate website landing page",
+      altId: "Halaman utama situs perusahaan PT Bintang Pitu Global",
+      width: 1600,
+      height: 900,
+    },
+    context: [
+      "PT Bintang Pitu Global sells a multi-module business system — ERP, HR, CRM, POS, and ticketing — to companies that usually arrive with one specific operational problem rather than a wish to replace everything.",
+      "The site had to present a broad product line without overwhelming a visitor who only wants to fix one thing.",
+    ],
+    problem: [
+      "A product catalogue presented as a flat list forces prospects to work out for themselves which module answers their problem, and most simply leave.",
+      "Enterprise software pages tend to describe features rather than the operational pain those features remove.",
+    ],
+    solution: [
+      "Structured the page around the problem rather than the catalogue — 'choose the module for the part that is messy' — so visitors enter through their own situation and reach the relevant product from there.",
+      "Built a navigation menu that explains each product in one line, plus a consultation request form as the primary conversion path.",
+    ],
+    contribution: [
+      "Worked within the engineering team on the Next.js site, building the page sections, product navigation, and responsive layout.",
+      "Implemented the bilingual interface and the consultation request flow.",
+    ],
+    technicalDecisions: [],
+    challenges: [],
+    results: [
+      "Live in production at bintangpituglobal.com as the company's primary sales channel.",
+    ],
+    gallery: [],
+  },
 ];
 
 /** Batas project yang tampil di homepage (PRD 10.2: 3–5 project). */

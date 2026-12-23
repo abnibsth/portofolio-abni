@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { projects } from "@/data/projects";
+
 test.beforeEach(async ({ page }) => {
   await page.route("https://api.counterapi.dev/**", (route) =>
     route.fulfill({ json: { data: { up_count: 1234 } } }),
@@ -77,9 +79,11 @@ test("applies the selected language across the archive and other project case st
   await page.getByRole("button", { name: toIndonesian }).click();
   await expect(page.getByRole("heading", { name: "Semua Proyek" })).toBeVisible();
   await expect(page.getByText(/Platform manajemen kedai kopi/)).toBeVisible();
+  // Dihitung dari data, bukan angka tetap, supaya tidak basi tiap ada project
+  // baru — jumlah inilah yang memang dijanjikan halaman arsip.
   await expect(
     page.getByRole("link", { name: "Studi Kasus", exact: true }),
-  ).toHaveCount(4);
+  ).toHaveCount(projects.length);
   await page
     .getByRole("link", { name: "Studi Kasus", exact: true })
     .and(page.locator('a[href="/projects/ngopi-go"]'))

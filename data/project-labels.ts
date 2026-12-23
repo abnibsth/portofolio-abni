@@ -7,11 +7,13 @@ const projectCategory = {
     fullstack: "Full-Stack App",
     ai: "AI",
     tool: "Developer Tool",
+    web: "Company Website",
   },
   id: {
     fullstack: "Aplikasi Full-Stack",
     ai: "AI",
     tool: "Alat Developer",
+    web: "Situs Perusahaan",
   },
 } satisfies Record<Language, Record<ProjectCategory, string>>;
 

@@ -792,4 +792,93 @@ export const projectCopyId = {
       "Kode sumber terbuka tersedia di GitHub (github.com/abnibsth/pelita-hati) beserta Interactive Project Showcase di Figma.",
     ],
   },
+
+  /* Produk perusahaan yang dikerjakan selama magang di PT Bintang Pitu Global. */
+  karaja: {
+    title: "Karaja — Platform Manajemen HR",
+    summary:
+      "Platform HR produksi yang menyatukan data karyawan, absensi, cuti, lembur, dan penggajian dalam satu sistem terintegrasi untuk bisnis di Indonesia.",
+    type: "Platform SaaS Manajemen HR",
+    role: "Full Stack Developer Intern · PT Bintang Pitu Global",
+    timeline: "Agu 2026 — Feb 2027",
+    context: [
+      "Banyak perusahaan di Indonesia masih memecah pekerjaan HR ke alat yang berbeda-beda: absensi di satu aplikasi, pengajuan cuti lewat chat, dan penggajian di spreadsheet.",
+      "Karaja menyatukan presensi lapangan, pengelolaan shift dan lembur, otomatisasi payroll, serta analitik ketenagakerjaan dalam satu platform.",
+    ],
+    problem: [
+      "Ketika tiap fungsi HR punya alatnya sendiri, data karyawan yang sama dimasukkan berulang kali — memakan jam kerja administrasi dan memunculkan kesalahan yang baru ketahuan saat penggajian.",
+      "Tanpa satu sumber data bersama, manajemen tidak punya dasar yang bisa dipercaya untuk mengambil keputusan soal SDM.",
+    ],
+    solution: [
+      "Membangun platform terpadu yang mencakup empat area: presensi dan operasional lapangan, pengelolaan shift, izin, dan lembur, otomatisasi payroll beserta aturan kepatuhannya, serta pusat data SDM untuk manajemen.",
+      "Merancang antarmuka karyawan di sekitar alur absensi mobile dengan pemeriksaan jam operasional dan radius kantor, sehingga presensi divalidasi saat dicatat, bukan dikoreksi belakangan.",
+    ],
+    contribution: [
+      "Bekerja bersama tim engineering menggarap antarmuka web platform dan integrasinya dengan backend Laravel melalui Inertia.js.",
+      "Mengimplementasikan tata letak halaman yang responsif serta komponen antarmuka yang dipakai ulang di seluruh modul HR.",
+    ],
+    technicalDecisions: [],
+    challenges: [],
+    results: [
+      "Tayang di produksi pada karaja.icu sebagai salah satu lini produk PITUONE milik PT Bintang Pitu Global.",
+    ],
+  },
+  indokerja: {
+    title: "IndoKerja — Platform Karier Berbasis AI",
+    summary:
+      "Ekosistem karier dan rekrutmen yang memadukan lowongan kerja, freelancer terverifikasi dengan escrow project, serta pembuat CV berbasis AI dengan pencocokan karier.",
+    type: "Platform Karier & Rekrutmen",
+    role: "Full Stack Developer Intern · PT Bintang Pitu Global",
+    timeline: "Agu 2026 — Feb 2027",
+    context: [
+      "Pencari kerja di Indonesia biasanya berpindah-pindah antara layanan yang tidak saling terhubung: satu situs untuk lowongan, satu lagi untuk kerja freelance, dan alat terpisah untuk menyusun CV yang terbaca sistem ATS.",
+      "IndoKerja menyatukan lowongan kerja, project freelance, direktori perusahaan, dan penyusunan CV berbantuan AI dalam satu ekosistem.",
+    ],
+    problem: [
+      "Lamaran gugur sebelum dibaca manusia karena CV-nya tidak berformat ATS, dan pelamar tidak pernah tahu alasannya.",
+      "Kerja freelance menyimpan risiko pembayaran di kedua sisi selama tidak ada pihak netral yang menahan dananya.",
+    ],
+    solution: [
+      "Membangun pembuat CV berbasis AI yang membaca PDF lama, menyusun ulang isinya ke template standar ATS, lalu memberi skor kecocokan terhadap lowongan tertentu.",
+      "Menyediakan direktori freelancer terverifikasi dengan escrow project—dana ditahan sampai pekerjaan yang disepakati selesai—beserta jalur penyelesaian sengketa bila tidak.",
+    ],
+    contribution: [
+      "Bekerja bersama tim engineering menggarap front-end Next.js dan integrasinya dengan REST API platform.",
+      "Membangun komponen antarmuka responsif untuk alur daftar lowongan, direktori perusahaan, dan pencarian freelancer.",
+    ],
+    technicalDecisions: [],
+    challenges: [],
+    results: [
+      "Tayang di produksi pada indokerja.id dengan lowongan aktif dari perusahaan mitra.",
+    ],
+  },
+  bintangPituGlobal: {
+    title: "PT Bintang Pitu Global — Situs Perusahaan",
+    summary:
+      "Situs perusahaan sekaligus etalase produk untuk vendor perangkat lunak bisnis, menyajikan lini produk ERP, HR, CRM, dan POS kepada calon klien.",
+    type: "Situs Perusahaan & Etalase Produk",
+    role: "Full Stack Developer Intern · PT Bintang Pitu Global",
+    timeline: "Agu 2026 — Feb 2027",
+    context: [
+      "PT Bintang Pitu Global menjual sistem bisnis multi-modul — ERP, HR, CRM, POS, dan tiket — kepada perusahaan yang umumnya datang membawa satu masalah operasional tertentu, bukan niat mengganti semuanya.",
+      "Situsnya harus menyajikan lini produk yang luas tanpa membuat pengunjung yang hanya ingin membereskan satu hal merasa kewalahan.",
+    ],
+    problem: [
+      "Katalog produk yang disajikan sebagai daftar datar memaksa calon klien menebak sendiri modul mana yang menjawab masalahnya, dan kebanyakan memilih pergi.",
+      "Halaman perangkat lunak enterprise cenderung menjelaskan fitur, bukan kerepotan operasional yang hilang karena fitur itu.",
+    ],
+    solution: [
+      "Menyusun halaman berdasarkan masalah, bukan katalog—“pilih modul sesuai bagian yang berantakan”—sehingga pengunjung masuk lewat situasinya sendiri lalu sampai ke produk yang relevan.",
+      "Membangun menu navigasi yang menjelaskan tiap produk dalam satu baris, serta formulir permintaan konsultasi sebagai jalur konversi utama.",
+    ],
+    contribution: [
+      "Bekerja bersama tim engineering menggarap situs Next.js, membangun section halaman, navigasi produk, dan tata letak responsifnya.",
+      "Mengimplementasikan antarmuka dwibahasa dan alur permintaan konsultasi.",
+    ],
+    technicalDecisions: [],
+    challenges: [],
+    results: [
+      "Tayang di produksi pada bintangpituglobal.com sebagai kanal penjualan utama perusahaan.",
+    ],
+  },
 } satisfies Record<string, ProjectCopy>;

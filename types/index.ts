@@ -21,7 +21,7 @@ export type ProjectStatus = "Live" | "Not Deployed" | "Selesai" | "Dalam pengemb
  *
  * Teks tampilannya ada di data/project-labels.ts (EN & ID).
  */
-export type ProjectCategory = "fullstack" | "ai" | "tool";
+export type ProjectCategory = "fullstack" | "ai" | "tool" | "web";
 
 /** `cover` is the thumbnail and fallback for every preview type. */
 export type ProjectPreviewConfig =
