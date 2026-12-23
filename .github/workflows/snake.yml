@@ -11,6 +11,12 @@
 # Branch `output` hanya berisi artefak hasil generate. Riwayatnya sengaja
 # ditimpa setiap kali (force push dari repo git baru) supaya ukuran repo tidak
 # membengkak oleh ratusan versi SVG.
+#
+# PENTING: branch itu TIDAK berisi package.json maupun aplikasi Next.js. Secara
+# bawaan Vercel mencoba men-deploy setiap branch, sehingga `output` selalu gagal
+# dengan "Command npm run vercel-build exited with 1". Deployment untuk branch
+# tersebut dimatikan lewat `git.deploymentEnabled` di vercel.json — jangan hapus
+# bagian itu, atau setiap kali workflow ini jalan akan muncul deployment gagal.
 # ---------------------------------------------------------------------------
 name: Generate GitHub snake
 

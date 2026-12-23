@@ -9,20 +9,27 @@ import { site } from "./site";
  * Tujuannya: section GitHub TIDAK PERNAH hilang dan TIDAK PERNAH menampilkan
  * pesan error teknis ke recruiter (PRD 10.7 "Error Handling").
  *
- * Isi daftar di bawah dengan repository yang benar-benar ingin kamu tonjolkan.
- * Angka stars/forks boleh 0 — recruiter tidak menilai dari situ.
+ * ATURAN PALING PENTING: isinya harus repository yang BENAR-BENAR ADA.
+ *
+ * Sebelumnya file ini masih berisi contoh bawaan template (sistem-kasir-umkm,
+ * dashboard-analitik-konten, katalog-produk-headless) yang tidak pernah
+ * diganti. Ketiganya tidak ada di GitHub — semua tautannya 404. Karena di
+ * produksi API GitHub hampir selalu kena rate limit tanpa GITHUB_TOKEN, yang
+ * tampil ke pengunjung justru ketiga repo fiktif itu. Fallback yang berbohong
+ * jauh lebih merugikan daripada section yang kosong.
+ *
+ * Data di bawah disalin dari GitHub API pada 23 Desember 2026.
  */
 
 export const fallbackProfile: GitHubProfile = {
   login: site.githubUsername,
-  name: site.name,
-  bio: site.tagline,
-  // null = komponen menampilkan monogram huruf, bukan gambar rusak.
-  avatarUrl: null,
+  name: "Abni Basit Munawar",
+  bio: "Developer",
+  avatarUrl: "https://avatars.githubusercontent.com/u/119865980?v=4",
   url: `https://github.com/${site.githubUsername}`,
-  publicRepos: 0,
-  followers: 0,
-  following: 0,
+  publicRepos: 53,
+  followers: 18,
+  following: 14,
 };
 
 /**
@@ -31,39 +38,40 @@ export const fallbackProfile: GitHubProfile = {
  */
 export const fallbackRepositories: GitHubRepository[] = [
   {
-    name: "sistem-kasir-umkm",
+    name: "creatorflow",
     description:
-      "Aplikasi kasir offline-first untuk warung kecil. Next.js, TypeScript, PostgreSQL.",
-    url: `https://github.com/${site.githubUsername}/sistem-kasir-umkm`,
+      "Workspace manajemen ide, naskah, produksi, dan jadwal publikasi konten untuk kreator (Next.js + Laravel Go).",
+    url: `https://github.com/${site.githubUsername}/creatorflow`,
     homepage: null,
     language: "TypeScript",
     stars: 0,
     forks: 0,
-    updatedAt: "2025-05-20T00:00:00Z",
-    topics: ["nextjs", "typescript", "offline-first"],
+    updatedAt: "2026-12-20T14:58:40Z",
+    topics: [],
   },
   {
-    name: "dashboard-analitik-konten",
+    name: "logiclab",
     description:
-      "Dashboard yang menyatukan performa artikel dari beberapa sumber data.",
-    url: `https://github.com/${site.githubUsername}/dashboard-analitik-konten`,
+      "A coding practice and technical interview preparation platform built with Next.js and Laravel Rust.",
+    url: `https://github.com/${site.githubUsername}/logiclab`,
     homepage: null,
     language: "TypeScript",
     stars: 0,
     forks: 0,
-    updatedAt: "2025-08-12T00:00:00Z",
-    topics: ["react", "dashboard", "typescript"],
+    updatedAt: "2026-12-15T17:19:32Z",
+    topics: [],
   },
   {
-    name: "katalog-produk-headless",
-    description: "Etalase produk statis dengan revalidasi berkala dan optimasi gambar.",
-    url: `https://github.com/${site.githubUsername}/katalog-produk-headless`,
+    name: "pantaudrop",
+    description:
+      "Automated Price & Restock Radar — Zero-friction URL monitoring for Steam, Shopify & Indonesian retail with instant Telegram & Discord alerts.",
+    url: `https://github.com/${site.githubUsername}/pantaudrop`,
     homepage: null,
     language: "TypeScript",
     stars: 0,
     forks: 0,
-    updatedAt: "2024-12-02T00:00:00Z",
-    topics: ["nextjs", "static-site", "performance"],
+    updatedAt: "2026-11-28T14:54:28Z",
+    topics: [],
   },
 ];
 
@@ -71,9 +79,14 @@ export const fallbackRepositories: GitHubRepository[] = [
  * [OPSIONAL] Nama repository yang selalu ditampilkan lebih dulu saat data
  * live berhasil diambil, apa pun urutan aslinya dari GitHub.
  * Kosongkan array ini kalau ingin murni diurutkan dari yang terbaru.
+ *
+ * Sebelumnya isinya nama repo contoh yang tidak ada, sehingga pengurutan ini
+ * tidak pernah berpengaruh apa pun dan urutan live jatuh ke "paling baru
+ * di-push" — yang membuat repo profil `abnibsth` (isinya hanya README) muncul
+ * di urutan pertama.
  */
 export const pinnedRepositoryNames: string[] = [
-  "sistem-kasir-umkm",
-  "dashboard-analitik-konten",
-  "katalog-produk-headless",
+  "creatorflow",
+  "logiclab",
+  "pantaudrop",
 ];
