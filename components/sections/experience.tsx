@@ -12,12 +12,13 @@ export function ExperienceSection() {
   return (
     <Section
       id="experience"
+      piece="queen"
       index="05"
       label={t.experience.label}
       title={t.experience.heading}
       intro={t.experience.intro}
     >
-      <ol className="border-rule border-t">
+      <ol className="scroll-line border-rule relative border-t">
         {experiences.map((item, index) => {
           const transItem = t.experience.items[index] || item;
           return (

@@ -1,9 +1,12 @@
 "use client";
 
+import { Fragment } from "react";
+
 import { useLanguage } from "@/components/language-provider";
 import { buttonStyles, ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { ArrowDown, ArrowUpRight, GitHubMark, MailIcon, VerifiedBadge } from "@/components/ui/icons";
+import { PieceStage } from "@/components/three/piece-stage";
 import { Magnetic } from "@/components/ui/magnetic";
 import { PixelAvatar } from "@/components/ui/pixel-avatar";
 import { ResumeButton } from "@/components/ui/resume-button";
@@ -17,9 +20,20 @@ export function Hero() {
     <section aria-labelledby="hero-heading" className="relative overflow-hidden">
       <Container>
         <div className="grid items-start gap-y-12 pt-14 pb-20 sm:pt-20 lg:grid-cols-12 lg:gap-x-12 lg:pb-28">
-          <div className="min-w-0 lg:col-span-9">
-            {/* Label */}
-            <span className="label block">{t.hero.badge}</span>
+          {/* z-10: kubus 3D yang beterbangan lewat di belakang teks. */}
+          <div className="relative z-10 min-w-0 lg:col-span-8">
+            <div className="flex items-center gap-5">
+              {/* Foto profil — lingkaran interaktif dengan efek Pixel Matrix Dissolve */}
+              <PixelAvatar
+                srcInitial="/images/abni-jousting1.png"
+                srcHover="/images/abni-photo.jpg"
+                altInitial={t.ui.knightAvatar}
+                altHover={`${t.ui.profilePhoto}: ${site.name}`}
+                gridResolution={10}
+                className="mx-0! w-28! shrink-0"
+              />
+              <span className="label block">{t.hero.badge}</span>
+            </div>
 
             <h1
               id="hero-heading"
@@ -37,16 +51,22 @@ export function Hero() {
                   terakhir. Tidak ada spasi di JSX antara nama dan badge, jadi
                   tidak ada titik putus baris: badge selalu menempel pada kata
                   terakhir dan tidak pernah tertinggal sendirian di baris baru. */}
-              <span>
+              <span className="hero-rise block">
                 {site.fullName}
                 <VerifiedBadge
                   label={t.ui.verifiedProfile}
                   className="ml-2.5 inline-block h-[0.58em] w-[0.58em] align-middle sm:ml-3"
                 />
               </span>
-              <span className="text-ink-soft block">
+              <span className="hero-rise text-ink-soft block [--rise-delay:120ms]">
                 <span aria-hidden="true">— </span>
-                {t.site.role}
+                {/* Per kata, supaya "Full-Stack" tidak terputus di tanda hubungnya. */}
+                {t.site.role.split(" ").map((word, index) => (
+                  <Fragment key={word}>
+                    {index > 0 ? " " : null}
+                    <span className="whitespace-nowrap">{word}</span>
+                  </Fragment>
+                ))}
               </span>
             </h1>
 
@@ -113,16 +133,13 @@ export function Hero() {
             </dl>
           </div>
 
-          {/* Foto profil — Lingkaran Avatar Interaktif dengan efek Pixel Matrix Dissolve */}
-          <div className="order-first min-w-0 lg:order-none lg:col-span-3 lg:pt-10">
-            <PixelAvatar
-              srcInitial="/images/abni-jousting1.png"
-              srcHover="/images/abni-photo.jpg"
-              altInitial={t.ui.knightAvatar}
-              altHover={`${t.ui.profilePhoto}: ${site.name}`}
-              gridResolution={10}
-            />
-          </div>
+          <PieceStage
+            piece="knight"
+            scroll="leave"
+            interactive
+            // Di ponsel dan tablet hero sengaja polos, tanpa 3D.
+            className="hidden min-w-0 lg:col-span-4 lg:block lg:h-full lg:max-h-[42rem] lg:min-h-[34rem]"
+          />
         </div>
       </Container>
     </section>

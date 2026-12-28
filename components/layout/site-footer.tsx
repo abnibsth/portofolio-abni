@@ -13,7 +13,7 @@ export function SiteFooter() {
   const avatars = ["/images/jousting1.png", "/images/jousting2.png", "/images/jousting3.png", "/images/jousting4.png"];
 
   return (
-    <footer className="mt-16">
+    <footer className="mt-16 lg:mt-6">
       <Container>
         {/* Top dashed divider & main footer content */}
         <div className="border-t border-dashed border-rule-strong/40 pt-8 pb-10">

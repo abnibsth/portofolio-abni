@@ -41,7 +41,7 @@ export function SelectedWork({ featuredProjects, projectCount }: {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="mt-12 grid grid-cols-1 gap-6 perspective-[1400px] md:grid-cols-2 lg:gap-8">
           {featuredProjects.map((project, index) => (
             <ProjectCard
               key={project.slug}

@@ -32,6 +32,7 @@ export function GitHubSection({ data, chartData }: { data: GitHubData; chartData
   return (
     <Section
       id="github"
+      piece="king"
       index="06"
       label={t.github.label}
       title={t.github.heading}

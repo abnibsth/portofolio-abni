@@ -98,7 +98,7 @@ export function ProjectArchive({ projects }: { projects: ProjectCardData[] }) {
           // sehingga animasi reveal berjalan lagi untuk hasil yang baru.
           <div
             key={filter}
-            className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8"
+            className="mt-10 grid grid-cols-1 gap-6 perspective-[1400px] md:grid-cols-2 lg:gap-8"
           >
             {/* ProjectCard sudah membawa kelas `.reveal` sendiri, jadi tidak
                 dibungkus lagi — selain ganda, gaya kartunya harus persis sama

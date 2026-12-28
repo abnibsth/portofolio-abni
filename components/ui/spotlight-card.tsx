@@ -8,9 +8,13 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
+/** Kemiringan maksimum kartu, dalam derajat. */
+const MAX_TILT = 5;
+
 /**
  * SpotlightCard — Komponen kartu interaktif dengan efek "Hover Spotlight"
- * ala Vercel & Linear. Cahaya radial lembut & border glow akan mengikuti kursor.
+ * ala Vercel & Linear. Cahaya radial lembut & border glow akan mengikuti kursor,
+ * dan kartunya miring 3D ke arah kursor. Induknya perlu `perspective-*`.
  */
 export function SpotlightCard({
   children,
@@ -29,6 +33,16 @@ export function SpotlightCard({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     });
+
+    if (!window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+      return;
+    }
+    // Properti `rotate`, bukan `transform`, karena transform kartu sudah
+    // dipakai animasi .reveal.
+    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    const angle = Math.min(1, Math.hypot(x, y)) * MAX_TILT;
+    divRef.current.style.rotate = angle > 0 ? `${-y} ${x} 0 ${angle}deg` : "";
   };
 
   const handleMouseEnter = () => {
@@ -37,6 +51,7 @@ export function SpotlightCard({
 
   const handleMouseLeave = () => {
     setOpacity(0);
+    if (divRef.current) divRef.current.style.rotate = "";
   };
 
   return (

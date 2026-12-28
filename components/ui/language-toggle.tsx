@@ -14,7 +14,7 @@ export function LanguageToggle() {
       aria-label={t.ui.switchLanguage}
     >
       <svg
-        className="h-3.5 w-3.5 text-ink-soft group-hover:text-ink transition-colors"
+        className="hidden h-3.5 w-3.5 sm:block text-ink-soft group-hover:text-ink transition-colors"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"

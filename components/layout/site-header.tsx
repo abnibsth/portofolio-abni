@@ -27,10 +27,10 @@ export function SiteHeader() {
   return (
     <header className="border-rule bg-paper/85 sticky top-0 z-40 border-b backdrop-blur-md">
       <Container>
-        <div className="flex h-14 items-center justify-between gap-6">
+        <div className="flex h-14 items-center justify-between gap-3 sm:gap-6">
           <Link
             href="/"
-            className="font-sans text-xl font-bold tracking-tight flex items-center gap-2 group"
+            className="font-sans text-lg sm:text-xl font-bold tracking-tight whitespace-nowrap flex items-center gap-2 group"
             aria-label={`${site.name} — ${t.nav.work}`}
           >
             <Image
@@ -41,9 +41,9 @@ export function SiteHeader() {
               className="h-7 w-7 rounded-full object-cover border border-rule-strong shrink-0 transition-transform duration-300 group-hover:scale-105"
             />
             <span className="flex items-center gap-1.5">
-              <span>{site.name}</span>
-              <VerifiedBadge label={t.ui.verifiedProfile} className="h-4 w-4 shrink-0" />
-              <span aria-hidden="true" className="text-ink-faint font-normal">
+              <span className="max-[359px]:hidden">{site.name}</span>
+              <VerifiedBadge label={t.ui.verifiedProfile} className="h-4 w-4 shrink-0 max-[374px]:hidden" />
+              <span aria-hidden="true" className="text-ink-faint hidden font-normal sm:inline">
                 .
               </span>
             </span>

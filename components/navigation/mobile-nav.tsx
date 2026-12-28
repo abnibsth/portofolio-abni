@@ -77,10 +77,10 @@ export function MobileNav() {
         type="button"
         onClick={open}
         aria-expanded={isOpen}
-        className="border-rule-strong hover:border-ink inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors lg:hidden"
+        className="border-rule-strong hover:border-ink inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-3 text-sm transition-colors sm:px-4 lg:hidden"
       >
         <Menu />
-        {t.ui.menu}
+        <span className="sr-only sm:not-sr-only">{t.ui.menu}</span>
       </button>
 
       <dialog

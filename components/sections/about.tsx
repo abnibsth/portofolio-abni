@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { Section } from "@/components/ui/section";
+import { ScrollLitText } from "@/components/ui/scroll-lit-text";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { StackedPhotoDeck } from "@/components/ui/stacked-photo-deck";
 import { about } from "@/data/about";
@@ -46,24 +47,22 @@ export function About() {
     <>
       <Section
         id="about"
+        piece="pawn"
         index="02"
         label={t.about.label}
         title={t.about.heading}
         intro={t.about.intro}
       >
         <div className="grid gap-12 lg:grid-cols-5 lg:gap-x-12">
-          <div className="reveal space-y-5 lg:col-span-3">
-            {paragraphs.map((paragraph, idx) => (
-              <p key={idx} className="text-ink-soft leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <ScrollLitText
+            paragraphs={paragraphs}
+            className="space-y-6 text-lg leading-relaxed lg:col-span-3 lg:text-xl lg:leading-relaxed"
+          />
 
-          <div className="reveal lg:col-span-2">
+          <div className="lg:col-span-2">
             <dl className="divide-rule border-rule divide-y border-t">
               {highlights.map((item) => (
-                <div key={item.label} className="py-4 sm:py-5">
+                <div key={item.label} className="reveal py-4 sm:py-5">
                   <dt className="label">{item.label}</dt>
                   <dd className="mt-1.5">
                     <span className="font-sans font-bold block text-xl sm:text-2xl">{item.value}</span>
@@ -84,6 +83,7 @@ export function About() {
 
       <Section
         id="events"
+        piece="bishop"
         index="03"
         label={t.about.eventsLabel}
         title={t.about.eventsHeading}
@@ -94,7 +94,7 @@ export function About() {
             transisi lama yang menggeser seluruh blok sekaligus. */}
         <div key={currentPage} className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           {displayedEvents.map((event) => (
-            <div key={event.title} className="reveal reveal-deck h-full">
+            <div key={event.title} className="reveal reveal-deck h-full perspective-[1000px]">
               <SpotlightCard className="h-full">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-5">

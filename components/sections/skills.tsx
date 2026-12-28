@@ -24,12 +24,13 @@ export function Skills() {
   return (
     <Section
       id="skills"
+      piece="rook"
       index="04"
       label={t.skills.label}
       title={t.skills.heading}
       intro={t.skills.intro}
     >
-      <div className="border-rule mb-12 space-y-3 border-y py-6">
+      <div className="border-rule mb-12 space-y-3 overflow-x-clip border-y py-6">
         {/* Arah masuk tiap pita disamakan dengan arah jalannya, jadi terlihat
             seperti meluncur masuk lalu langsung terus berjalan. */}
         <div className="reveal reveal-slide-left">
@@ -53,7 +54,10 @@ export function Skills() {
 
       <div className="grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2">
         {skillGroups.map((group) => (
-          <div key={group.title} className="reveal border-rule border-t pt-6">
+          <div key={group.title} // Grup terakhir melebar penuh kalau jumlahnya ganjil, supaya tidak
+            // menyisakan kolom kosong di sebelahnya.
+            className="reveal border-rule border-t pt-6 sm:last:odd:col-span-2"
+          >
             <h3 className="font-display text-2xl">{t.skills.groupTitles[group.title] ?? group.title}</h3>
             <p className="text-ink-soft mt-2 text-sm">
               {getGroupNote(group.title, group.note)}

@@ -18,6 +18,8 @@ export interface TranslationSchema {
     profilePhoto: string;
     knightAvatar: string;
     toggleProfile: string;
+    breakKnight: string;
+    breakKnightHint: string;
     technologiesAt: (organization: string) => string;
     page: (number: number) => string;
     notFound: string;
@@ -159,6 +161,8 @@ export const translations: Record<Language, TranslationSchema> = {
       profilePhoto: "Profile photo",
       knightAvatar: "Jousting knight avatar",
       toggleProfile: "Toggle profile view",
+      breakKnight: "Break the 3D chess knight apart",
+      breakKnightHint: "Click to break",
       technologiesAt: (organization) => `Technologies at ${organization}`,
       page: (number) => `Page ${number}`,
       notFound: "Page not found",
@@ -327,6 +331,8 @@ export const translations: Record<Language, TranslationSchema> = {
       profilePhoto: "Foto profil",
       knightAvatar: "Avatar ksatria bertombak",
       toggleProfile: "Ganti tampilan profil",
+      breakKnight: "Pecahkan kuda catur 3D",
+      breakKnightHint: "Klik untuk memecah",
       technologiesAt: (organization) => `Teknologi yang digunakan di ${organization}`,
       page: (number) => `Halaman ${number}`,
       notFound: "Halaman tidak ditemukan",

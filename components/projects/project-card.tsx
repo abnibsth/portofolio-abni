@@ -33,7 +33,7 @@ export function ProjectCard({
   const detailHref = `/projects/${project.slug}`;
 
   return (
-    <SpotlightCard className="reveal">
+    <SpotlightCard className="reveal reveal-tilt">
       <div>
         {/* Cover Image Container */}
         <TrackedLink
@@ -51,7 +51,7 @@ export function ProjectCard({
             fill
             priority={priority}
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="cover-pan object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         </TrackedLink>
 

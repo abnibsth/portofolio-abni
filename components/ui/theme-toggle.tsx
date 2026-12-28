@@ -40,7 +40,8 @@ export function ThemeToggle({ className }: { className?: string }) {
       setTheme(nextTheme);
     });
 
-    transition.ready.then(() => {
+    transition.ready
+      .then(() => {
       document.documentElement.animate(
         {
           clipPath: [
@@ -54,7 +55,11 @@ export function ThemeToggle({ className }: { className?: string }) {
           pseudoElement: "::view-transition-new(root)",
         }
       );
-    });
+      })
+      .catch(() => {
+        // Transisi dilewati browser, misalnya karena tombol diklik lagi sebelum
+        // selesai. Temanya tetap berganti, hanya tanpa animasi.
+      });
   };
 
   return (
